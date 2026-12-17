@@ -1,0 +1,37 @@
+# 数据与中间产物（体积大，可重新生成）
+data/raw/
+data/interim/
+data/processed/
+.pylibs/
+tmp/
+
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# 模型文件
+*.joblib
+reports/best_model.joblib
+
+# 系统
+.DS_Store
+Thumbs.db
+
+# 本地报告、报告正文生成脚本和 Office 临时文件
+*.docx
+*.doc
+*.pdf
+~$*
+/src/build_report.py
+
+# 本地运行日志、逐客数据和逐样本预测
+*.log
+/reports/*_log.txt
+/reports/tables/*predictions*.csv
+/reports/tables/rfm_full_period.csv
+
+# 本地环境
+.venv/
+.env
+.env.*

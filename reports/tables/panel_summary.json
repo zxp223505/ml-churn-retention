@@ -1,0 +1,155 @@
+{
+  "n_rows": 48079,
+  "n_customers": 5236,
+  "n_snapshots": 16,
+  "churn_rate": 0.5093699952162066,
+  "split_sizes": {
+    "train": 24092,
+    "val": 13061,
+    "test": 10926
+  },
+  "split_churn": {
+    "test": 0.45359692476661173,
+    "train": 0.503611157230616,
+    "val": 0.5666488017762805
+  },
+  "per_snapshot": [
+    {
+      "snapshot": "2010-06",
+      "n": 2669,
+      "churn": 0.5009366804046459
+    },
+    {
+      "snapshot": "2010-07",
+      "n": 2757,
+      "churn": 0.4925643815741748
+    },
+    {
+      "snapshot": "2010-08",
+      "n": 2822,
+      "churn": 0.43054571226080796
+    },
+    {
+      "snapshot": "2010-09",
+      "n": 2831,
+      "churn": 0.3807841752031084
+    },
+    {
+      "snapshot": "2010-10",
+      "n": 2910,
+      "churn": 0.4219931271477663
+    },
+    {
+      "snapshot": "2010-11",
+      "n": 3209,
+      "churn": 0.5076347771891555
+    },
+    {
+      "snapshot": "2010-12",
+      "n": 3479,
+      "churn": 0.6205806266168439
+    },
+    {
+      "snapshot": "2011-01",
+      "n": 3415,
+      "churn": 0.6234260614934114
+    },
+    {
+      "snapshot": "2011-02",
+      "n": 3359,
+      "churn": 0.6037511164036916
+    },
+    {
+      "snapshot": "2011-03",
+      "n": 3349,
+      "churn": 0.5771872200656912
+    },
+    {
+      "snapshot": "2011-04",
+      "n": 3304,
+      "churn": 0.5605326876513317
+    },
+    {
+      "snapshot": "2011-05",
+      "n": 3049,
+      "churn": 0.5208265004919646
+    },
+    {
+      "snapshot": "2011-06",
+      "n": 2659,
+      "churn": 0.4994358781496803
+    },
+    {
+      "snapshot": "2011-07",
+      "n": 2724,
+      "churn": 0.48274596182085167
+    },
+    {
+      "snapshot": "2011-08",
+      "n": 2771,
+      "churn": 0.44171779141104295
+    },
+    {
+      "snapshot": "2011-09",
+      "n": 2772,
+      "churn": 0.39285714285714285
+    }
+  ],
+  "feature_groups": {
+    "RFM": [
+      "recency_days",
+      "n_orders",
+      "orders_per_month",
+      "active_months",
+      "active_month_ratio",
+      "total_spend",
+      "spend_per_month",
+      "aov"
+    ],
+    "TREND": [
+      "n_orders_30d",
+      "n_orders_90d",
+      "spend_30d",
+      "spend_90d",
+      "orders_trend",
+      "spend_trend",
+      "spend_30d_share",
+      "mean_gap_days",
+      "std_gap_days",
+      "last_gap_days",
+      "gap_ratio"
+    ],
+    "BASKET": [
+      "n_items",
+      "items_per_order",
+      "n_products",
+      "products_per_order",
+      "avg_unit_price",
+      "max_order_value",
+      "std_order_value",
+      "product_entropy"
+    ],
+    "RETURN": [
+      "n_returns",
+      "return_rate_orders",
+      "return_value_ratio"
+    ],
+    "TIMING": [
+      "weekend_share",
+      "evening_share",
+      "mean_order_hour",
+      "last_order_dow"
+    ],
+    "PROFILE": [
+      "tenure_days",
+      "is_new_customer",
+      "n_countries",
+      "is_uk",
+      "month_sin",
+      "month_cos",
+      "is_q4",
+      "is_jan"
+    ]
+  },
+  "n_features": 42
+}

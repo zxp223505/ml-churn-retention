@@ -1,0 +1,91 @@
+{
+  "clean_steps": [
+    {
+      "step": "原始合并",
+      "rows": 1067371,
+      "customers": 5942,
+      "revenue": 19287250.568,
+      "note": "两张年度工作表拼接"
+    },
+    {
+      "step": "业务主键去重",
+      "rows": 1033034,
+      "customers": 5942,
+      "revenue": 18854981.847999997,
+      "note": "删除 34337 行重复（含两表重叠）"
+    },
+    {
+      "step": "剔除价格<=0",
+      "rows": 1027015,
+      "customers": 5939,
+      "revenue": 19013657.988,
+      "note": "删除 6019 行（赠品/坏账调整等）"
+    },
+    {
+      "step": "剔除数量=0",
+      "rows": 1027015,
+      "customers": 5939,
+      "revenue": 19013657.988,
+      "note": "删除 0 行"
+    },
+    {
+      "step": "有效购买（含匿名）",
+      "rows": 1007911,
+      "customers": 5878,
+      "revenue": 20475708.597999997,
+      "note": "非取消单且数量>0"
+    },
+    {
+      "step": "有效购买（实名）",
+      "rows": 779423,
+      "customers": 5878,
+      "revenue": 17374252.417999998,
+      "note": "进入顾客级建模的样本"
+    }
+  ],
+  "raw_rows": 1067371,
+  "clean_rows": 1027015,
+  "date_min": "2009-12-01 07:45:00",
+  "date_max": "2011-12-09 12:50:00",
+  "anonymous": {
+    "row_share": 0.22317298189413007,
+    "revenue_share": 0.14327693028449984,
+    "n_customers_named": 5939,
+    "n_invoices_anon": 3499,
+    "countries_anon_top": {
+      "United Kingdom": 226260,
+      "EIRE": 1650,
+      "Hong Kong": 360,
+      "Unspecified": 231,
+      "France": 128
+    },
+    "mean_order_value_anon": 778.5706058873964,
+    "mean_order_value_named": 363.0363146423
+  },
+  "cancellation": {
+    "cancel_rows": 19104,
+    "cancel_invoices": 8292,
+    "cancel_invoice_share": 0.1714321156112386,
+    "neg_qty_rows": 19103,
+    "cancelled_value": -1462050.61
+  },
+  "duplicates_removed": 34337,
+  "price_removed": 6019,
+  "zero_qty_removed": 0,
+  "invoice_value": {
+    "mean": 393.0959496371643,
+    "median": 231.32,
+    "p95": 1325.1379999999997,
+    "max": 168469.6
+  },
+  "per_customer_orders": {
+    "mean": 7.555143963630241,
+    "median": 4.0
+  },
+  "purchase_gap_days": {
+    "p50": 24.0,
+    "p75": 61.0,
+    "p90": 134.0
+  },
+  "purchase_gap_mean": 51.239426200508184
+}
