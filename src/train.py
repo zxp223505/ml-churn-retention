@@ -1,8 +1,8 @@
 """方法层：模型训练、超参搜索、时间外推验证、概率校准与阈值决策。
 
 数据切分（严格按时间）：
-    train: 2010-06 ~ 2011-01（8 个快照）
-    val  : 2011-02 ~ 2011-05（4 个快照，用于选模型 / 调参 / 校准 / 定阈值）
+    train: 2010-06 ~ 2010-11（6 个快照）
+    val  : 2011-02 ~ 2011-03（2 个快照，用于选模型 / 校准 / 定阈值）
     test : 2011-06 ~ 2011-09（4 个快照，只用于最终评估）
 
 模型选择指标：验证集 PR-AUC（average precision）。
@@ -29,7 +29,7 @@ from sklearn.inspection import permutation_importance
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import (average_precision_score, brier_score_loss, f1_score,
                              log_loss, precision_recall_curve, roc_auc_score)
-from sklearn.model_selection import GroupKFold, RandomizedSearchCV
+from sklearn.model_selection import RandomizedSearchCV
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
@@ -60,6 +60,8 @@ def load_panel() -> pd.DataFrame:
     p = pd.read_csv(C.PANEL_PARQUET, parse_dates=["snapshot"])
     num = [c for c in NUM_FEATURES if c in p.columns]
     p[num] = p[num].replace([np.inf, -np.inf], np.nan).fillna(0.0)
+    # 使用旧版面板时也重新计算分组，避免跨阶段使用未成熟标签。
+    p["split"] = C.split_dates(p["snapshot"])
     return p
 
 
@@ -197,6 +199,20 @@ def bootstrap_ci(y, p, metric_fn, n_boot: int = 500, seed: int = 0) -> tuple[flo
 
 
 # ---------------------------------------------------------------- 主流程
+def expanding_folds(dates):
+    """训练标签必须在当折验证月开始前全部可见。返回相对行号。"""
+    folds = []
+    end = dates + pd.Timedelta(days=C.HORIZON_DAYS)
+    for date in sorted(dates.unique()):
+        train_idx = np.flatnonzero(end <= date)
+        valid_idx = np.flatnonzero(dates == date)
+        if len(train_idx):
+            folds.append((train_idx, valid_idx))
+    if len(folds) < 3:
+        raise ValueError("成熟训练月份不足，无法构造三折前推验证")
+    return folds[-3:]
+
+
 def main() -> None:
     panel = load_panel()
     tr = panel[panel.split == "train"]
@@ -239,12 +255,11 @@ def main() -> None:
                  "recall_at_threshold": float(((rule_te >= thr_rule) & (y_te == 1)).sum()
                                               / max(y_te.sum(), 1)),
                  "threshold": thr_rule, "n": len(y_te)},
-        "notes": "经验规则：>90 天未购买即判为流失",
+        "notes": "经验规则：≥90 天未购买即判为流失",
     }
 
     # ---------- 模型训练 + 调参
-    cv = GroupKFold(n_splits=3)
-    groups = tr["snapshot"].values
+    cv = expanding_folds(tr["snapshot"])
     models = build_models()
     fitted = {}
     all_preds: dict[str, np.ndarray] = {}
@@ -255,7 +270,7 @@ def main() -> None:
         search = RandomizedSearchCV(
             pipe, grid, n_iter=n_iter, scoring="average_precision", cv=cv,
             random_state=C.RANDOM_STATE, n_jobs=1, refit=True, verbose=0)
-        search.fit(X_tr, y_tr, groups=groups)
+        search.fit(X_tr, y_tr)
         best = search.best_estimator_
         fitted[name] = best
         p_va = best.predict_proba(X_va)[:, 1]

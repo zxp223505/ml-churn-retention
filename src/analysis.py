@@ -46,6 +46,7 @@ def fig_model_comparison(metrics: dict) -> pd.DataFrame:
                 if k in m.get(split, {}):
                     row[f"{split}_{k}"] = m[split][k]
         row["test_f1"] = m.get("test", {}).get("f1_at_threshold", np.nan)
+        row["test_f1_val_opt"] = m.get("test_f1_val_opt", np.nan)
         row["test_recall_budget"] = m.get("test", {}).get("recall_at_budget", np.nan)
         rows.append(row)
     df = pd.DataFrame(rows).set_index("model")
@@ -160,7 +161,7 @@ def fig_calibration(preds: pd.DataFrame, val_preds: pd.DataFrame, metrics: dict)
 
 # ---------------------------------------------------------------- 图：提升/增益
 def fig_lift(preds: pd.DataFrame, metrics: dict) -> pd.DataFrame:
-    df = preds.sort_values("p_cal", ascending=False).reset_index(drop=True)
+    df = preds.iloc[np.argsort(-preds["p_cal"].values)].reset_index(drop=True)
     df["decile"] = pd.qcut(df.index, 10, labels=False) + 1
     g = df.groupby("decile").agg(n=("y", "size"), churn=("y", "mean"), positives=("y", "sum"))
     g["lift"] = g["churn"] / df["y"].mean()
@@ -241,8 +242,9 @@ def walk_forward(panel: pd.DataFrame, metrics: dict) -> pd.DataFrame:
     params = metrics["models"][best]["best_params"]
     rows = []
     snaps = sorted(panel["snapshot"].unique())
-    for s in [x for x in snaps if x > C.TRAIN_END]:
-        tr = panel[panel.snapshot < s]
+    frozen = pd.read_csv(C.TAB_DIR / "test_predictions.csv", parse_dates=["snapshot"])
+    for s in [x for x in snaps if x >= C.TEST_START]:
+        tr = panel[panel.snapshot + pd.Timedelta(days=C.HORIZON_DAYS) <= s]
         te = panel[panel.snapshot == s]
         if len(tr) < 5000 or len(te) < 500:
             continue
@@ -250,7 +252,10 @@ def walk_forward(panel: pd.DataFrame, metrics: dict) -> pd.DataFrame:
         pipe.set_params(**params)
         pipe.fit(tr[NUM_FEATURES + CAT_FEATURES], tr["y"])
         p = pipe.predict_proba(te[NUM_FEATURES + CAT_FEATURES])[:, 1]
-        rows.append({"snapshot": s, "n": len(te), "churn": float(te["y"].mean()),
+        fixed = frozen[frozen.snapshot == s]
+        rows.append({"train_through": str(tr.snapshot.max().date()),
+                     "fixed_ap": float(average_precision_score(fixed.y, fixed.p_raw)),
+                     "snapshot": s, "n": len(te), "churn": float(te["y"].mean()),
                      "roc_auc": float(roc_auc_score(te["y"], p)),
                      "pr_auc": float(average_precision_score(te["y"], p)),
                      "ece": expected_calibration_error(te["y"].values, p)})
@@ -261,6 +266,7 @@ def walk_forward(panel: pd.DataFrame, metrics: dict) -> pd.DataFrame:
     x = pd.to_datetime(df["snapshot"])
     ax1.plot(x, df["roc_auc"], marker="o", color="#2E5EAA", lw=1.8, label="ROC-AUC")
     ax1.plot(x, df["pr_auc"], marker="s", color="#E07A5F", lw=1.8, label="PR-AUC")
+    ax1.plot(x, df["fixed_ap"], ls="--", color="#555555", label="固定模型 PR-AUC")
     ax1.set_ylabel("指标值")
     ax1.set_ylim(0.5, 1.0)
     ax2 = ax1.twinx()
@@ -271,7 +277,7 @@ def walk_forward(panel: pd.DataFrame, metrics: dict) -> pd.DataFrame:
     h1, l1 = ax1.get_legend_handles_labels()
     h2, l2 = ax2.get_legend_handles_labels()
     ax1.legend(h1 + h2, l1 + l2, loc="lower left", fontsize=8, frameon=False)
-    ax1.set_title("图 14  走查验证（walk-forward）：每月用历史数据重训、次月评估", fontsize=11)
+    ax1.set_title("图 14  走查验证（walk-forward）：仅用标签已完整观测的历史样本重训", fontsize=11)
     fig.autofmt_xdate()
     savefig(fig, "fig14_walk_forward.png")
     return df
@@ -282,8 +288,8 @@ def segment_analysis(preds: pd.DataFrame, metrics: dict) -> pd.DataFrame:
     df = preds.copy()
     df["value_tier"] = pd.qcut(df["total_spend"], 4,
                                labels=["Q1 低价值", "Q2", "Q3", "Q4 高价值"])
-    df["tenure_tier"] = pd.cut(df["tenure_days"], [-1, 90, 365, 10 ** 6],
-                               labels=["新客(<90天)", "成长期(90-365天)", "老客(>365天)"])
+    df["tenure_tier"] = pd.cut(df["tenure_days"], [-1, 90, 180],
+                               labels=["≤90 天", "91–180 天"])
     df["region"] = np.where(df["is_uk"] == 1, "英国", "海外")
     base = df["y"].mean()
 
@@ -309,7 +315,7 @@ def segment_analysis(preds: pd.DataFrame, metrics: dict) -> pd.DataFrame:
     out.to_csv(C.TAB_DIR / "segment_performance.csv", index=False, encoding="utf-8-sig")
 
     fig, axes = plt.subplots(1, 3, figsize=(12, 3.9))
-    dims = [("value_tier", "顾客价值分层"), ("tenure_tier", "顾客年龄"), ("region", "地区")]
+    dims = [("value_tier", "顾客价值分层"), ("tenure_tier", "窗口内首次购买距今天数"), ("region", "地区")]
     for ax, (dim, title) in zip(axes, dims):
         t = segs[dim]
         x = np.arange(len(t))
@@ -343,7 +349,7 @@ def ablation(panel: pd.DataFrame, metrics: dict) -> pd.DataFrame:
         clf = clone(base_pipe.named_steps["clf"])
         clf.set_params(**{k.replace("clf__", ""): v for k, v in base_params.items()})
         prep = ColumnTransformer([
-            ("num", SimpleImputer(strategy="median"), cols),
+            ("num", clone(base_pipe.named_steps["prep"].transformers[0][1]), cols),
             ("cat", OneHotEncoder(handle_unknown="ignore", min_frequency=0.01,
                                   sparse_output=False), CAT_FEATURES),
         ])
@@ -392,13 +398,17 @@ def label_sensitivity(panel: pd.DataFrame, metrics: dict) -> pd.DataFrame:
     df = pd.read_csv(C.CLEAN_CSV, parse_dates=["InvoiceDate"])
     pur = df[(~df.is_cancel) & (df.Quantity > 0) & df.has_customer].copy()
     pur["Customer ID"] = pur["Customer ID"].astype(int)
+    # 不同窗口的比较统一使用最长标签仍完整的同一批快照。
+    horizons = (30, 60, 90, 120)
+    full = panel.snapshot + pd.Timedelta(days=max(horizons)) <= df.InvoiceDate.max()
+    panel = panel.loc[full].copy()
     snap_dates = sorted(panel["snapshot"].unique())
     best = metrics["best_model"]
     params = metrics["models"][best]["best_params"]
     rows = []
 
     base = panel[["snapshot", "Customer ID"] + NUM_FEATURES + CAT_FEATURES + ["split"]].copy()
-    for h in (30, 60, 90, 120):
+    for h in horizons:
         labels = []
         for s in snap_dates:
             s = pd.Timestamp(s)
@@ -409,14 +419,17 @@ def label_sensitivity(panel: pd.DataFrame, metrics: dict) -> pd.DataFrame:
             labels.append(pd.DataFrame({"snapshot": s, "Customer ID": sub["Customer ID"].values,
                                         "y": lab.values}))
         lab = pd.concat(labels, ignore_index=True)
-        d = base.drop(columns="split").merge(lab, on=["snapshot", "Customer ID"], how="left")
-        d["split"] = base["split"].values
+        d = base.merge(lab, on=["snapshot", "Customer ID"], validate="one_to_one")
+        if len(d) != len(base):
+            raise ValueError("标签与快照未完整匹配")
         tr, va, te = (d[d.split == k] for k in ("train", "val", "test"))
         pipe, _ = build_models()[best]
         pipe.set_params(**params)
+        if tr.snapshot.max() + pd.Timedelta(days=h) > te.snapshot.min():
+            raise ValueError("训练标签在测试开始时尚未完整观测")
         pipe.fit(tr[NUM_FEATURES + CAT_FEATURES], tr["y"])
         p = pipe.predict_proba(te[NUM_FEATURES + CAT_FEATURES])[:, 1]
-        rows.append({"horizon_days": h, "churn_rate": float(d["y"].mean()),
+        rows.append({"horizon_days": h, "test_n": len(te), "churn_rate": float(d["y"].mean()),
                      "test_churn_rate": float(te["y"].mean()),
                      "test_pr_auc": float(average_precision_score(te["y"], p)),
                      "test_roc_auc": float(roc_auc_score(te["y"], p))})
@@ -472,7 +485,7 @@ def decision_curve(preds: pd.DataFrame, metrics: dict) -> pd.DataFrame:
     for b in budgets:
         k = max(int(round(n * b)), 1)
         for tag, idx in (("model", order_p[:k]), ("random", rand_order[:k])):
-            rate = p[idx].mean() if tag == "model" else y.mean()
+            rate = p[idx].mean() if tag == "model" else p.mean()
             ev = rate * C.RETENTION_LIFT * value - C.CONTACT_COST
             rows.append({"budget": b, "policy": tag, "expected_profit": float(ev * k),
                          "total_value": value * k})
@@ -536,7 +549,7 @@ def prior_shift(preds: pd.DataFrame, val_preds: pd.DataFrame, panel: pd.DataFram
         return 1 / (1 + np.exp(-(lg + np.log(pi_t / (1 - pi_t)) - np.log(pi_val / (1 - pi_val)))))
 
     for s, g in preds.groupby("snapshot"):
-        prev = pd.Timestamp(s) - pd.DateOffset(months=3)
+        prev = max(d for d in rate.index if d + pd.Timedelta(days=C.HORIZON_DAYS) <= s)
         pi_t = float(rate.get(prev, pi_val))
         p_corr = corr(g["p_cal"].values, pi_t)
         out_rows.append({
@@ -631,12 +644,12 @@ def targeting_sensitivity(preds: pd.DataFrame) -> pd.DataFrame:
         for lift in (0.05, 0.10, 0.20, 0.30):
             per_contact = p_sorted * lift * value - cost
             cum = np.cumsum(per_contact)
-            k = int(np.argmax(cum)) + 1
+            k = int(np.argmax(np.r_[0.0, cum]))
             rows.append({
                 "cost": cost, "lift": lift,
                 "optimal_contact_rate": k / n,
-                "optimal_net_benefit": float(cum[k - 1]),
-                "net_per_1000": float(cum[k - 1] / k * 1000),
+                "optimal_net_benefit": float(cum[k - 1]) if k else 0.0,
+                "net_per_1000": float(cum[k - 1] / k * 1000) if k else 0.0,
             })
     out = pd.DataFrame(rows)
     out.to_csv(C.TAB_DIR / "targeting_sensitivity.csv", index=False, encoding="utf-8-sig")

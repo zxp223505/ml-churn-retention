@@ -29,7 +29,7 @@ RANDOM_STATE = 42
 
 # ---------------------------------------------------------------- 时间口径
 # 特征窗口（观察窗）与预测窗口（表现窗）。
-# 顾客在 s 时刻"活着" = 在 (s-180d, s) 内有购买；流失 = (s, s+90d) 内没有购买。
+# 顾客在 s 时刻"活着" = 在 [s-180d, s) 内有购买；流失 = [s, s+90d) 内没有购买。
 LOOKBACK_DAYS = 180
 HORIZON_DAYS = 90
 
@@ -37,9 +37,19 @@ SNAPSHOT_START = pd.Timestamp("2010-06-01")
 SNAPSHOT_END = pd.Timestamp("2011-09-01")
 SNAPSHOTS = list(pd.date_range(SNAPSHOT_START, SNAPSHOT_END, freq="MS"))
 
-TRAIN_END = pd.Timestamp("2011-01-01")   # 训练集：<= 此时刻的快照
-VAL_END = pd.Timestamp("2011-05-01")     # 验证集：(TRAIN_END, VAL_END]
-# 测试集：> VAL_END
+# 仅使用在下一阶段开始前已经完整观测到的标签。
+VAL_START = pd.Timestamp("2011-02-01")
+TEST_START = pd.Timestamp("2011-06-01")
+
+
+def split_dates(dates):
+    end = dates + pd.Timedelta(days=HORIZON_DAYS)
+    split = pd.Series("gap", index=dates.index)
+    split.loc[end <= VAL_START] = "train"
+    split.loc[(dates >= VAL_START) & (end <= TEST_START)] = "val"
+    split.loc[dates >= TEST_START] = "test"
+    return split
+
 
 # ---------------------------------------------------------------- 业务假设
 # 用于「分析层」的决策分析：一次挽留触达成本、触达成功率、顾客价值等。

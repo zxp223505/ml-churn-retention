@@ -3,97 +3,104 @@
     {
       "model": "Dummy",
       "val_roc_auc": 0.5,
-      "val_pr_auc": 0.5666488017762805,
+      "val_pr_auc": 0.5904889683959451,
       "test_roc_auc": 0.5,
       "test_pr_auc": 0.45359692476661173,
-      "test_f1": 0.6241027578390631,
+      "test_f1": 0.0,
+      "test_f1_val_opt": NaN,
       "test_recall_budget": 0.11037126715092817
     },
     {
       "model": "Rule_Recency",
-      "val_roc_auc": 0.6882283360619303,
-      "val_pr_auc": 0.7148566423519,
+      "val_roc_auc": 0.6818172669512456,
+      "val_pr_auc": 0.7224291980402433,
       "test_roc_auc": 0.6597669035248883,
       "test_pr_auc": 0.6047175524812649,
       "test_f1": 0.4917951268025858,
+      "test_f1_val_opt": NaN,
       "test_recall_budget": NaN
     },
     {
       "model": "LogisticRegression",
-      "val_roc_auc": 0.7461008038737961,
-      "val_pr_auc": 0.7516306392167509,
-      "test_roc_auc": 0.7486036923925519,
-      "test_pr_auc": 0.6651024669950192,
-      "test_f1": 0.0008067769261799112,
-      "test_recall_budget": 0.16000807102502018
+      "val_roc_auc": 0.7400571112577703,
+      "val_pr_auc": 0.7614491878589255,
+      "test_roc_auc": 0.7492259184001795,
+      "test_pr_auc": 0.667739485493754,
+      "test_f1": 0.006434747637241102,
+      "test_f1_val_opt": 0.6761459307764266,
+      "test_recall_budget": 0.1642453591606134
     },
     {
       "model": "RandomForest",
-      "val_roc_auc": 0.761527427054791,
-      "val_pr_auc": 0.769570780033451,
-      "test_roc_auc": 0.7521247953515222,
-      "test_pr_auc": 0.6692710350942805,
-      "test_f1": 0.17791954634059898,
-      "test_recall_budget": 0.15920096852300242
+      "val_roc_auc": 0.7538154817993823,
+      "val_pr_auc": 0.7779290214272696,
+      "test_roc_auc": 0.7566453129245906,
+      "test_pr_auc": 0.6741214878060208,
+      "test_f1": 0.33552014995313967,
+      "test_f1_val_opt": 0.6959378733572282,
+      "test_recall_budget": 0.16404358353510895
     },
     {
       "model": "ExtraTrees",
-      "val_roc_auc": 0.7515522923795515,
-      "val_pr_auc": 0.7576543512352492,
-      "test_roc_auc": 0.7558410832748622,
-      "test_pr_auc": 0.6733303628806354,
-      "test_f1": 0.02575787596592035,
-      "test_recall_budget": 0.16242937853107345
+      "val_roc_auc": 0.7516889049374467,
+      "val_pr_auc": 0.7751611388613016,
+      "test_roc_auc": 0.7557610151916428,
+      "test_pr_auc": 0.6736201568346907,
+      "test_f1": 0.3218680971915431,
+      "test_f1_val_opt": 0.6906906906906907,
+      "test_recall_budget": 0.16444713478611783
     },
     {
       "model": "HistGradientBoosting",
-      "val_roc_auc": 0.7664479730797529,
-      "val_pr_auc": 0.7781951017119604,
-      "test_roc_auc": 0.7382622353089093,
-      "test_pr_auc": 0.6558763204292632,
-      "test_f1": 0.13009922822491732,
-      "test_recall_budget": 0.16081517352703795
+      "val_roc_auc": 0.7488758938051536,
+      "val_pr_auc": 0.7753721820269124,
+      "test_roc_auc": 0.7529865665426946,
+      "test_pr_auc": 0.6679878949909928,
+      "test_f1": 0.19217330538085256,
+      "test_f1_val_opt": 0.6971060128954866,
+      "test_recall_budget": 0.15839386602098465
     },
     {
       "model": "LightGBM",
-      "val_roc_auc": 0.7596921292748615,
-      "val_pr_auc": 0.7683669331995167,
-      "test_roc_auc": 0.7269833158258334,
-      "test_pr_auc": 0.6425812610119761,
-      "test_f1": 0.13194444444444445,
-      "test_recall_budget": 0.1569814366424536
+      "val_roc_auc": 0.7431372886002559,
+      "val_pr_auc": 0.7729027674586708,
+      "test_roc_auc": 0.748139946436514,
+      "test_pr_auc": 0.661404838834988,
+      "test_f1": 0.25580623755806237,
+      "test_f1_val_opt": 0.6915985130111524,
+      "test_recall_budget": 0.1585956416464891
     }
   ],
   "calibration": {
-    "ece_raw": 0.07901910803790682,
-    "ece_cal": 0.05254357213543031
+    "ece_raw": 0.04104515731746358,
+    "ece_cal": 0.12187702192728664
   },
   "lift": [
     {
       "decile": 1,
       "n": 1093,
-      "churn": 0.7282708142726441,
-      "positives": 796,
-      "lift": 1.605546189818989,
-      "cum_capture": 0.1606133979015335,
+      "churn": 0.747483989021043,
+      "positives": 817,
+      "lift": 1.64790356417351,
+      "cum_capture": 0.16485068603712671,
       "cum_share": 0.10003660992128867
     },
     {
       "decile": 2,
       "n": 1093,
-      "churn": 0.6596523330283623,
-      "positives": 721,
-      "lift": 1.4542698528385567,
-      "cum_capture": 0.30609362389023403,
+      "churn": 0.6843549862763038,
+      "positives": 748,
+      "lift": 1.5087293341515124,
+      "cum_capture": 0.31577885391444716,
       "cum_share": 0.20007321984257734
     },
     {
       "decile": 3,
       "n": 1092,
-      "churn": 0.6291208791208791,
-      "positives": 687,
-      "lift": 1.3869601947689114,
-      "cum_capture": 0.4447134786117837,
+      "churn": 0.6382783882783882,
+      "positives": 697,
+      "lift": 1.4071488438921853,
+      "cum_capture": 0.45641646489104115,
       "cum_share": 0.30001830496064436
     },
     {
@@ -102,60 +109,60 @@
       "churn": 0.5892040256175664,
       "positives": 644,
       "lift": 1.2989594802053128,
-      "cum_capture": 0.5746569814366425,
+      "cum_capture": 0.5863599677158999,
       "cum_share": 0.400054914881933
     },
     {
       "decile": 5,
       "n": 1092,
-      "churn": 0.5384615384615384,
-      "positives": 588,
-      "lift": 1.1870925684485008,
-      "cum_capture": 0.6933010492332526,
+      "churn": 0.5659340659340659,
+      "positives": 618,
+      "lift": 1.2476585158183222,
+      "cum_capture": 0.7110573042776432,
       "cum_share": 0.5
     },
     {
       "decile": 6,
       "n": 1093,
-      "churn": 0.46660567246111617,
-      "positives": 510,
-      "lift": 1.0286790914669401,
-      "cum_capture": 0.7962066182405165,
+      "churn": 0.4592863677950595,
+      "positives": 502,
+      "lift": 1.012542948855694,
+      "cum_capture": 0.8123486682808717,
       "cum_share": 0.6000366099212887
     },
     {
       "decile": 7,
       "n": 1092,
-      "churn": 0.36813186813186816,
-      "positives": 402,
-      "lift": 0.8115836947556077,
-      "cum_capture": 0.8773204196933011,
+      "churn": 0.3598901098901099,
+      "positives": 393,
+      "lift": 0.7934139105446611,
+      "cum_capture": 0.8916464891041163,
       "cum_share": 0.6999816950393557
     },
     {
       "decile": 8,
       "n": 1093,
-      "churn": 0.3010064043915828,
-      "positives": 329,
-      "lift": 0.6635988648874968,
-      "cum_capture": 0.9437046004842615,
+      "churn": 0.2808783165599268,
+      "positives": 307,
+      "lift": 0.6192244727065699,
+      "cum_capture": 0.953591606133979,
       "cum_share": 0.8000183049606443
     },
     {
       "decile": 9,
       "n": 1092,
-      "churn": 0.19230769230769232,
-      "positives": 210,
-      "lift": 0.4239616315887503,
-      "cum_capture": 0.9860774818401937,
+      "churn": 0.16025641025641027,
+      "positives": 175,
+      "lift": 0.3533013596572919,
+      "cum_capture": 0.9889023405972559,
       "cum_share": 0.8999633900787113
     },
     {
       "decile": 10,
       "n": 1093,
-      "churn": 0.06312900274473925,
-      "positives": 69,
-      "lift": 0.13917423002199777,
+      "churn": 0.05032021957913998,
+      "positives": 55,
+      "lift": 0.11093598045231708,
       "cum_capture": 1.0,
       "cum_share": 1.0
     }
@@ -163,129 +170,105 @@
   "importance": [
     {
       "feature": "active_months",
-      "importance": 0.0214870804626227,
-      "std": 0.0035807902563036
+      "importance": 0.0100036705822156,
+      "std": 0.0027595016428061
     },
     {
       "feature": "month_sin",
-      "importance": 0.0171318504960912,
-      "std": 0.0028898841449641
+      "importance": 0.0099478381799317,
+      "std": 0.0020117920046999
     },
     {
-      "feature": "n_items",
-      "importance": 0.0155026308884568,
-      "std": 0.002787288944
+      "feature": "active_month_ratio",
+      "importance": 0.0095337569238237,
+      "std": 0.0029876836101604
+    },
+    {
+      "feature": "month_cos",
+      "importance": 0.004611748485908,
+      "std": 0.0014410886092416
     },
     {
       "feature": "total_spend",
-      "importance": 0.0144414479704296,
-      "std": 0.0017123824665206
+      "importance": 0.0042498097224346,
+      "std": 0.001262653633686
     },
     {
-      "feature": "spend_90d",
-      "importance": 0.0092260901485968,
-      "std": 0.0017450471312568
-    },
-    {
-      "feature": "n_products",
-      "importance": 0.0071316185041852,
-      "std": 0.0016279882034977
-    },
-    {
-      "feature": "std_gap_days",
-      "importance": 0.0068222268730356,
-      "std": 0.0019671270960338
+      "feature": "spend_per_month",
+      "importance": 0.0035068351751828,
+      "std": 0.0014260431045108
     },
     {
       "feature": "products_per_order",
-      "importance": 0.0061076785909759,
-      "std": 0.0027894253458958
+      "importance": 0.0020539572059303,
+      "std": 0.0005422270004541
     },
     {
       "feature": "avg_unit_price",
-      "importance": 0.0045559538256377,
-      "std": 0.0030048771921456
+      "importance": 0.0014854030788059,
+      "std": 0.0008461792344839
     },
     {
-      "feature": "tenure_days",
-      "importance": 0.0045362060705711,
-      "std": 0.0014851633209266
+      "feature": "spend_90d",
+      "importance": 0.0013320523595239,
+      "std": 0.0004222739053816
     },
     {
-      "feature": "std_order_value",
-      "importance": 0.0039487810776026,
-      "std": 0.0012755229623618
+      "feature": "n_products",
+      "importance": 0.0012133511657975,
+      "std": 0.0005643719116854
+    },
+    {
+      "feature": "n_items",
+      "importance": 0.0011230349129156,
+      "std": 0.0005760700817507
     },
     {
       "feature": "aov",
-      "importance": 0.0036318781610319,
-      "std": 0.0013584321428756
+      "importance": 0.0008634437794195,
+      "std": 0.0002173461494606
     }
   ],
   "walk_forward": [
     {
-      "snapshot": "2011-02-01",
-      "n": 3359,
-      "churn": 0.6037511164036916,
-      "roc_auc": 0.8201853243175558,
-      "pr_auc": 0.846666447075285,
-      "ece": 0.08531067743989806
-    },
-    {
-      "snapshot": "2011-03-01",
-      "n": 3349,
-      "churn": 0.5771872200656912,
-      "roc_auc": 0.8431553073148205,
-      "pr_auc": 0.8580003343934968,
-      "ece": 0.024628331400838414
-    },
-    {
-      "snapshot": "2011-04-01",
-      "n": 3304,
-      "churn": 0.5605326876513317,
-      "roc_auc": 0.8233039703931123,
-      "pr_auc": 0.8389504028445072,
-      "ece": 0.025376932434849522
-    },
-    {
-      "snapshot": "2011-05-01",
-      "n": 3049,
-      "churn": 0.5208265004919646,
-      "roc_auc": 0.8181902426997829,
-      "pr_auc": 0.7982559065511741,
-      "ece": 0.040354086640786546
-    },
-    {
+      "train_through": "2011-03-01",
+      "fixed_ap": 0.7056799951414174,
       "snapshot": "2011-06-01",
       "n": 2659,
       "churn": 0.4994358781496803,
-      "roc_auc": 0.7954143772686538,
-      "pr_auc": 0.767773872118952,
-      "ece": 0.03590378464226694
+      "roc_auc": 0.7561983471074379,
+      "pr_auc": 0.7070341255312764,
+      "ece": 0.027634485417077893
     },
     {
+      "train_through": "2011-04-01",
+      "fixed_ap": 0.7012852785880155,
       "snapshot": "2011-07-01",
       "n": 2724,
       "churn": 0.48274596182085167,
-      "roc_auc": 0.8112395329319665,
-      "pr_auc": 0.7711554693817925,
-      "ece": 0.02983177600039141
+      "roc_auc": 0.7652192451027748,
+      "pr_auc": 0.7050702708202827,
+      "ece": 0.014683920103805323
     },
     {
+      "train_through": "2011-05-01",
+      "fixed_ap": 0.658441604535838,
       "snapshot": "2011-08-01",
       "n": 2771,
       "churn": 0.44171779141104295,
-      "roc_auc": 0.7937822942148203,
-      "pr_auc": 0.7255404358459893,
-      "ece": 0.027818054720300987
+      "roc_auc": 0.7557400788369646,
+      "pr_auc": 0.6596711588473889,
+      "ece": 0.04109703801428071
     },
     {
+      "train_through": "2011-06-01",
+      "fixed_ap": 0.5944391560972985,
       "snapshot": "2011-09-01",
       "n": 2772,
       "churn": 0.39285714285714285,
-      "roc_auc": 0.7932782150899148,
-      "pr_auc": 0.692093146468164,
-      "ece": 0.0231928444341407
+      "roc_auc": 0.741018459864676,
+      "pr_auc": 0.5981731179536497,
+      "ece": 0.02060672677052621
     }
   ],
   "segments": [
@@ -293,88 +276,88 @@
       "segment": "Q1 低价值",
       "n": 2733.0,
       "churn_rate": 0.6911818514452982,
-      "mean_pred": 0.7037644878357107,
-      "bias": 0.01258263639041246,
-      "pr_auc": 0.7230225298289823,
-      "recall_budget": 0.10428798305982001,
-      "precision_budget": 0.7216117216117216,
+      "mean_pred": 0.7905836705142575,
+      "bias": 0.09940181906895929,
+      "pr_auc": 0.73193642969221,
+      "recall_budget": 0.10799364743250398,
+      "precision_budget": 0.7472527472527473,
       "dimension": "value_tier"
     },
     {
       "segment": "Q2",
       "n": 2731.0,
       "churn_rate": 0.5529110216038081,
-      "mean_pred": 0.6032412447464132,
-      "bias": 0.050330223142605046,
-      "pr_auc": 0.6247783150064453,
-      "recall_budget": 0.1205298013245033,
-      "precision_budget": 0.6666666666666666,
+      "mean_pred": 0.6900862171009805,
+      "bias": 0.1371751954971724,
+      "pr_auc": 0.6159707422084151,
+      "recall_budget": 0.11721854304635762,
+      "precision_budget": 0.6483516483516484,
       "dimension": "value_tier"
     },
     {
       "segment": "Q3",
       "n": 2730.0,
       "churn_rate": 0.3879120879120879,
-      "mean_pred": 0.4519977940781074,
-      "bias": 0.0640857061660195,
-      "pr_auc": 0.5196436314502394,
-      "recall_budget": 0.1529745042492918,
-      "precision_budget": 0.5934065934065934,
+      "mean_pred": 0.5385674282363142,
+      "bias": 0.15065534032422628,
+      "pr_auc": 0.527009412146427,
+      "recall_budget": 0.15769593956562794,
+      "precision_budget": 0.6117216117216118,
       "dimension": "value_tier"
     },
     {
       "segment": "Q4 高价值",
       "n": 2732.0,
       "churn_rate": 0.1822840409956076,
-      "mean_pred": 0.24312080407829917,
-      "bias": 0.060836763082691564,
-      "pr_auc": 0.4098676665771985,
-      "recall_budget": 0.26506024096385544,
-      "precision_budget": 0.4835164835164835,
+      "mean_pred": 0.2825946676698949,
+      "bias": 0.10031062667428728,
+      "pr_auc": 0.4315303013642301,
+      "recall_budget": 0.30522088353413657,
+      "precision_budget": 0.5567765567765568,
       "dimension": "value_tier"
     },
     {
-      "segment": "新客(<90天)",
+      "segment": "≤90 天",
       "n": 3671.0,
       "churn_rate": 0.5464451103241623,
-      "mean_pred": 0.6090581033864225,
-      "bias": 0.0626129930622602,
-      "pr_auc": 0.6525827944628113,
-      "recall_budget": 0.13110667996011965,
-      "precision_budget": 0.7166212534059946,
+      "mean_pred": 0.6956814786039422,
+      "bias": 0.14923636827977993,
+      "pr_auc": 0.6564926141208594,
+      "recall_budget": 0.13160518444666003,
+      "precision_budget": 0.7193460490463215,
       "dimension": "tenure_tier"
     },
     {
-      "segment": "成长期(90-365天)",
+      "segment": "91–180 天",
       "n": 7255.0,
       "churn_rate": 0.4066161268090972,
-      "mean_pred": 0.44564409396292787,
-      "bias": 0.03902796715383067,
-      "pr_auc": 0.6494792073224943,
-      "recall_budget": 0.18135593220338983,
-      "precision_budget": 0.7369146005509641,
+      "mean_pred": 0.5146494326150878,
+      "bias": 0.10803330580599058,
+      "pr_auc": 0.6647580098665586,
+      "recall_budget": 0.1857627118644068,
+      "precision_budget": 0.7548209366391184,
       "dimension": "tenure_tier"
     },
     {
       "segment": "海外",
       "n": 1047.0,
       "churn_rate": 0.4192932187201528,
-      "mean_pred": 0.45643375065687913,
-      "bias": 0.03714053193672634,
-      "pr_auc": 0.625334308501323,
-      "recall_budget": 0.1662870159453303,
-      "precision_budget": 0.6952380952380952,
+      "mean_pred": 0.5486054341003864,
+      "bias": 0.12931221538023363,
+      "pr_auc": 0.6376449644671673,
+      "recall_budget": 0.1845102505694761,
+      "precision_budget": 0.7714285714285715,
       "dimension": "region"
     },
     {
       "segment": "英国",
       "n": 9879.0,
       "churn_rate": 0.4572325134122887,
-      "mean_pred": 0.5052246241820879,
-      "bias": 0.0479921107697992,
-      "pr_auc": 0.6534898026090817,
-      "recall_budget": 0.15895505866725704,
-      "precision_budget": 0.7267206477732794,
+      "mean_pred": 0.578321535790508,
+      "bias": 0.12108902237821934,
+      "pr_auc": 0.6638167607305151,
+      "recall_budget": 0.16072614567190613,
+      "precision_budget": 0.7348178137651822,
       "dimension": "region"
     }
   ],
@@ -382,1209 +365,1213 @@
     {
       "setting": "RFM",
       "n_features": 8,
-      "val_pr_auc": 0.7447978301663671,
-      "val_roc_auc": 0.7383486998939595,
-      "test_pr_auc": 0.6470973689144479,
-      "test_roc_auc": 0.7355389234307129
+      "val_pr_auc": 0.7766576500043525,
+      "val_roc_auc": 0.7520792230986739,
+      "test_pr_auc": 0.6567794096902924,
+      "test_roc_auc": 0.7459092104320364
     },
     {
       "setting": "RFM+TREND",
       "n_features": 19,
-      "val_pr_auc": 0.7416863728588158,
-      "val_roc_auc": 0.7386261072541529,
-      "test_pr_auc": 0.6419083621927761,
-      "test_roc_auc": 0.7347410309551524
+      "val_pr_auc": 0.7743071332762139,
+      "val_roc_auc": 0.7498792145883227,
+      "test_pr_auc": 0.6570221552678,
+      "test_roc_auc": 0.7458610141100985
     },
     {
       "setting": "RFM+TREND+BASKET",
       "n_features": 27,
-      "val_pr_auc": 0.7600215999796092,
-      "val_roc_auc": 0.7497693344849301,
-      "test_pr_auc": 0.6462079763190259,
-      "test_roc_auc": 0.7313827849227305
+      "val_pr_auc": 0.7770312903966702,
+      "val_roc_auc": 0.7511031519822823,
+      "test_pr_auc": 0.6655527881233907,
+      "test_roc_auc": 0.7506663327398359
     },
     {
       "setting": "RFM+TREND+BASKET+RETURN",
       "n_features": 30,
-      "val_pr_auc": 0.7576787215186118,
-      "val_roc_auc": 0.7500964080395974,
-      "test_pr_auc": 0.6345205936841876,
-      "test_roc_auc": 0.7211442266484426
+      "val_pr_auc": 0.7766980062772383,
+      "val_roc_auc": 0.7512750592393052,
+      "test_pr_auc": 0.6652803384616216,
+      "test_roc_auc": 0.7508212470747605
     },
     {
       "setting": "RFM+TREND+BASKET+RETURN+TIMING",
       "n_features": 34,
-      "val_pr_auc": 0.7764200084383548,
-      "val_roc_auc": 0.7633957401420779,
-      "test_pr_auc": 0.6303889700978866,
-      "test_roc_auc": 0.7181022816530865
+      "val_pr_auc": 0.7764897296749028,
+      "val_roc_auc": 0.7519974281461211,
+      "test_pr_auc": 0.6612953859083556,
+      "test_roc_auc": 0.7500961898543025
     },
     {
       "setting": "RFM+TREND+BASKET+RETURN+TIMING+PROFILE",
       "n_features": 42,
-      "val_pr_auc": 0.7781951017119604,
-      "val_roc_auc": 0.7664479730797529,
-      "test_pr_auc": 0.6558763204292632,
-      "test_roc_auc": 0.7382622353089093
+      "val_pr_auc": 0.7779290214272696,
+      "val_roc_auc": 0.7538154817993823,
+      "test_pr_auc": 0.6741214878060208,
+      "test_roc_auc": 0.7566453129245906
     },
     {
       "setting": "去掉 RFM",
       "n_features": 34,
-      "val_pr_auc": 0.7764164168123677,
-      "val_roc_auc": 0.7665077014232151,
-      "test_pr_auc": 0.652882837441928,
-      "test_roc_auc": 0.7369529244284375
+      "val_pr_auc": 0.7783060005968943,
+      "val_roc_auc": 0.752909487819307,
+      "test_pr_auc": 0.6748642602113437,
+      "test_roc_auc": 0.7577723159786017
     },
     {
       "setting": "去掉 TREND",
       "n_features": 31,
-      "val_pr_auc": 0.7792669658922045,
-      "val_roc_auc": 0.7687836091293174,
-      "test_pr_auc": 0.6515177185470281,
-      "test_roc_auc": 0.734663768127698
+      "val_pr_auc": 0.7788597388873241,
+      "val_roc_auc": 0.7531811573471122,
+      "test_pr_auc": 0.6734728557256786,
+      "test_roc_auc": 0.7558813370051766
     },
     {
       "setting": "去掉 BASKET",
       "n_features": 34,
-      "val_pr_auc": 0.7545260264663776,
-      "val_roc_auc": 0.7486030681557214,
-      "test_pr_auc": 0.6606661158082319,
-      "test_roc_auc": 0.7390795110878579
+      "val_pr_auc": 0.7785776865255459,
+      "val_roc_auc": 0.7536852532063852,
+      "test_pr_auc": 0.6714457862224569,
+      "test_roc_auc": 0.7536033679292345
     },
     {
       "setting": "去掉 RETURN",
       "n_features": 39,
-      "val_pr_auc": 0.7692790584397969,
-      "val_roc_auc": 0.7610946710954445,
-      "test_pr_auc": 0.6544551756631088,
-      "test_roc_auc": 0.7393793692703496
+      "val_pr_auc": 0.7789246990521099,
+      "val_roc_auc": 0.7533791195131785,
+      "test_pr_auc": 0.6740328694859312,
+      "test_roc_auc": 0.7567627280875727
     },
     {
       "setting": "去掉 TIMING",
       "n_features": 38,
-      "val_pr_auc": 0.7678979724759791,
-      "val_roc_auc": 0.7600335739177639,
-      "test_pr_auc": 0.6505115246264426,
-      "test_roc_auc": 0.735326585848262
+      "val_pr_auc": 0.7789869600287391,
+      "val_roc_auc": 0.7531128723473965,
+      "test_pr_auc": 0.6768410837258666,
+      "test_roc_auc": 0.757005163022538
     },
     {
       "setting": "去掉 PROFILE",
       "n_features": 34,
-      "val_pr_auc": 0.7764200084383548,
-      "val_roc_auc": 0.7633957401420779,
-      "test_pr_auc": 0.6303889700978866,
-      "test_roc_auc": 0.7181022816530865
+      "val_pr_auc": 0.7764897296749028,
+      "val_roc_auc": 0.7519974281461211,
+      "test_pr_auc": 0.6612953859083556,
+      "test_roc_auc": 0.7500961898543025
     }
   ],
   "label_sensitivity": [
     {
       "horizon_days": 30,
-      "churn_rate": 0.7408431955739512,
-      "test_churn_rate": 0.7172798828482518,
-      "test_pr_auc": 0.8593649593524207,
-      "test_roc_auc": 0.7484577623233302
+      "test_n": 8154,
+      "churn_rate": 0.7450283620632573,
+      "test_churn_rate": 0.7325239146431199,
+      "test_pr_auc": 0.8691813117511523,
+      "test_roc_auc": 0.7576377052997084
     },
     {
       "horizon_days": 60,
-      "churn_rate": 0.6003244659830695,
-      "test_churn_rate": 0.5606809445359693,
-      "test_pr_auc": 0.7451995590044964,
-      "test_roc_auc": 0.741230615409729
+      "test_n": 8154,
+      "churn_rate": 0.6058887147681373,
+      "test_churn_rate": 0.5781211675251411,
+      "test_pr_auc": 0.7666306456730066,
+      "test_roc_auc": 0.753914983571943
     },
     {
       "horizon_days": 90,
-      "churn_rate": 0.5093699952162066,
-      "test_churn_rate": 0.45359692476661173,
-      "test_pr_auc": 0.6558763204292632,
-      "test_roc_auc": 0.7382622353089093
+      "test_n": 8154,
+      "churn_rate": 0.5164985543072814,
+      "test_churn_rate": 0.4742457689477557,
+      "test_pr_auc": 0.6906570784531498,
+      "test_roc_auc": 0.7584635479108875
     },
     {
       "horizon_days": 120,
-      "churn_rate": 0.4476382620270804,
-      "test_churn_rate": 0.3841295991213619,
-      "test_pr_auc": 0.5843293533200773,
-      "test_roc_auc": 0.7348242821683025
+      "test_n": 8154,
+      "churn_rate": 0.45262321495574637,
+      "test_churn_rate": 0.39023792003924457,
+      "test_pr_auc": 0.6098546800340379,
+      "test_roc_auc": 0.7585496378715147
     }
   ],
   "decision": [
     {
       "budget": 0.01,
       "policy": "model",
-      "expected_profit": 9803.735737610234,
+      "expected_profit": 9996.642077242925,
       "total_value": 135816.26894783083
     },
     {
       "budget": 0.01,
       "policy": "random",
-      "expected_profit": 3980.584192801114,
+      "expected_profit": 5635.872431664818,
       "total_value": 135816.26894783083
     },
     {
       "budget": 0.02,
       "policy": "model",
-      "expected_profit": 19317.684400064827,
+      "expected_profit": 19745.66221050304,
       "total_value": 272878.5587116968
     },
     {
       "budget": 0.02,
       "policy": "random",
-      "expected_profit": 7997.6875066371,
+      "expected_profit": 11323.450114996285,
       "total_value": 272878.5587116968
     },
     {
       "budget": 0.03,
       "policy": "model",
-      "expected_profit": 28654.645923669494,
+      "expected_profit": 29213.92698195942,
       "total_value": 408694.82765952765
     },
     {
       "budget": 0.03,
       "policy": "random",
-      "expected_profit": 11978.271699438214,
+      "expected_profit": 16959.322546661104,
       "total_value": 408694.82765952765
     },
     {
       "budget": 0.04,
       "policy": "model",
-      "expected_profit": 37756.45088564295,
+      "expected_profit": 38198.773151104404,
       "total_value": 544511.0966073585
     },
     {
       "budget": 0.04,
       "policy": "random",
-      "expected_profit": 15958.855892239328,
+      "expected_profit": 22595.19497832592,
       "total_value": 544511.0966073585
     },
     {
       "budget": 0.05,
       "policy": "model",
-      "expected_profit": 46613.77249873557,
+      "expected_profit": 47183.61932024938,
       "total_value": 680327.3655551893
     },
     {
       "budget": 0.05,
       "policy": "random",
-      "expected_profit": 19939.44008504044,
+      "expected_profit": 28231.067409990737,
       "total_value": 680327.3655551893
     },
     {
       "budget": 0.060000000000000005,
       "policy": "model",
-      "expected_profit": 55302.18456824492,
+      "expected_profit": 56250.89527076268,
       "total_value": 817389.6553190553
     },
     {
       "budget": 0.060000000000000005,
       "policy": "random",
-      "expected_profit": 23956.543398876427,
+      "expected_profit": 33918.64509332221,
       "total_value": 817389.6553190553
     },
     {
       "budget": 0.06999999999999999,
       "policy": "model",
-      "expected_profit": 63911.611073486005,
+      "expected_profit": 65235.741439907666,
       "total_value": 953205.9242668862
     },
     {
       "budget": 0.06999999999999999,
       "policy": "random",
-      "expected_profit": 27937.12759167754,
+      "expected_profit": 39554.51752498702,
       "total_value": 953205.9242668862
     },
     {
       "budget": 0.08,
       "policy": "model",
-      "expected_profit": 72521.0375787271,
+      "expected_profit": 74220.58760905264,
       "total_value": 1089022.193214717
     },
     {
       "budget": 0.08,
       "policy": "random",
-      "expected_profit": 31917.711784478655,
+      "expected_profit": 45190.38995665184,
       "total_value": 1089022.193214717
     },
     {
       "budget": 0.09,
       "policy": "model",
-      "expected_profit": 81025.17501021053,
+      "expected_profit": 83205.43377819764,
       "total_value": 1224838.462162548
     },
     {
       "budget": 0.09,
       "policy": "random",
-      "expected_profit": 35898.29597727977,
+      "expected_profit": 50826.26238831666,
       "total_value": 1224838.462162548
     },
     {
       "budget": 0.09999999999999999,
       "policy": "model",
-      "expected_profit": 89267.223088211,
+      "expected_profit": 92272.70972871095,
       "total_value": 1361900.751926414
     },
     {
       "budget": 0.09999999999999999,
       "policy": "random",
-      "expected_profit": 39915.399291115755,
+      "expected_profit": 56513.84007164813,
       "total_value": 1361900.751926414
     },
     {
       "budget": 0.11,
       "policy": "model",
-      "expected_profit": 97434.34345641149,
+      "expected_profit": 101257.55589785591,
       "total_value": 1497717.0208742446
     },
     {
       "budget": 0.11,
       "policy": "random",
-      "expected_profit": 43895.98348391687,
+      "expected_profit": 62149.71250331294,
       "total_value": 1497717.0208742446
     },
     {
       "budget": 0.12,
       "policy": "model",
-      "expected_profit": 105601.46382461197,
+      "expected_profit": 110242.40206700093,
       "total_value": 1633533.2898220755
     },
     {
       "budget": 0.12,
       "policy": "random",
-      "expected_profit": 47876.56767671798,
+      "expected_profit": 67785.58493497776,
       "total_value": 1633533.2898220755
     },
     {
       "budget": 0.13,
       "policy": "model",
-      "expected_profit": 113759.40038142417,
+      "expected_profit": 119227.24823614588,
       "total_value": 1769349.5587699064
     },
     {
       "budget": 0.13,
       "policy": "random",
-      "expected_profit": 51857.1518695191,
+      "expected_profit": 73421.45736664257,
       "total_value": 1769349.5587699064
     },
     {
       "budget": 0.14,
       "policy": "model",
-      "expected_profit": 121941.07863963906,
+      "expected_profit": 128294.52418665918,
       "total_value": 1906411.8485337724
     },
     {
       "budget": 0.14,
       "policy": "random",
-      "expected_profit": 55874.25518335508,
+      "expected_profit": 79109.03504997405,
       "total_value": 1906411.8485337724
     },
     {
       "budget": 0.15000000000000002,
       "policy": "model",
-      "expected_profit": 129972.4902167298,
+      "expected_profit": 137279.3703558042,
       "total_value": 2042228.1174816033
     },
     {
       "budget": 0.15000000000000002,
       "policy": "random",
-      "expected_profit": 59854.8393761562,
+      "expected_profit": 84744.90748163886,
       "total_value": 2042228.1174816033
     },
     {
       "budget": 0.16,
       "policy": "model",
-      "expected_profit": 137995.1663170111,
+      "expected_profit": 146173.21484025326,
       "total_value": 2178044.386429434
     },
     {
       "budget": 0.16,
       "policy": "random",
-      "expected_profit": 63835.42356895731,
+      "expected_profit": 90380.77991330368,
       "total_value": 2178044.386429434
     },
     {
       "budget": 0.17,
       "policy": "model",
-      "expected_profit": 146017.84241729244,
+      "expected_profit": 155030.13604233187,
       "total_value": 2313860.655377265
     },
     {
       "budget": 0.17,
       "policy": "random",
-      "expected_profit": 67816.00776175843,
+      "expected_profit": 96016.65234496849,
       "total_value": 2313860.655377265
     },
     {
       "budget": 0.18000000000000002,
       "policy": "model",
-      "expected_profit": 154080.90872830315,
+      "expected_profit": 163968.31340222774,
       "total_value": 2450922.945141131
     },
     {
       "budget": 0.18000000000000002,
       "policy": "random",
-      "expected_profit": 71833.11107559441,
+      "expected_profit": 101704.23002829996,
       "total_value": 2450922.945141131
     },
     {
       "budget": 0.19,
       "policy": "model",
-      "expected_profit": 161843.57651836588,
+      "expected_profit": 172825.23460430637,
       "total_value": 2586739.214088962
     },
     {
       "budget": 0.19,
       "policy": "random",
-      "expected_profit": 75813.69526839553,
+      "expected_profit": 107340.10245996478,
       "total_value": 2586739.214088962
     },
     {
       "budget": 0.2,
       "policy": "model",
-      "expected_profit": 169606.24430842866,
+      "expected_profit": 181457.66669090724,
       "total_value": 2722555.4830367924
     },
     {
       "budget": 0.2,
       "policy": "random",
-      "expected_profit": 79794.27946119664,
+      "expected_profit": 112975.9748916296,
       "total_value": 2722555.4830367924
     },
     {
       "budget": 0.21000000000000002,
       "policy": "model",
-      "expected_profit": 177368.91209849133,
+      "expected_profit": 189906.7659998679,
       "total_value": 2858371.7519846233
     },
     {
       "budget": 0.21000000000000002,
       "policy": "random",
-      "expected_profit": 83774.86365399776,
+      "expected_profit": 118611.84732329441,
       "total_value": 2858371.7519846233
     },
     {
       "budget": 0.22,
       "policy": "model",
-      "expected_profit": 185202.79702424273,
+      "expected_profit": 198433.37998138787,
       "total_value": 2995434.0417484893
     },
     {
       "budget": 0.22,
       "policy": "random",
-      "expected_profit": 87791.96696783374,
+      "expected_profit": 124299.42500662588,
       "total_value": 2995434.0417484893
     },
     {
       "budget": 0.23,
       "policy": "model",
-      "expected_profit": 192965.4648143054,
+      "expected_profit": 206882.47929034856,
       "total_value": 3131250.31069632
     },
     {
       "budget": 0.23,
       "policy": "random",
-      "expected_profit": 91772.55116063486,
+      "expected_profit": 129935.2974382907,
       "total_value": 3131250.31069632
     },
     {
       "budget": 0.24000000000000002,
       "policy": "model",
-      "expected_profit": 200728.13260436818,
+      "expected_profit": 215331.57859930926,
       "total_value": 3267066.579644151
     },
     {
       "budget": 0.24000000000000002,
       "policy": "random",
-      "expected_profit": 95753.13535343597,
+      "expected_profit": 135571.1698699555,
       "total_value": 3267066.579644151
     },
     {
       "budget": 0.25,
       "policy": "model",
-      "expected_profit": 208078.66388558885,
+      "expected_profit": 223775.6173061254,
       "total_value": 3404128.869408017
     },
     {
       "budget": 0.25,
       "policy": "random",
-      "expected_profit": 99770.23866727196,
+      "expected_profit": 141258.747553287,
       "total_value": 3404128.869408017
     },
     {
       "budget": 0.26,
       "policy": "model",
-      "expected_profit": 215309.1544306633,
+      "expected_profit": 231795.08400918887,
       "total_value": 3539945.138355848
     },
     {
       "budget": 0.26,
       "policy": "random",
-      "expected_profit": 103750.82286007307,
+      "expected_profit": 146894.6199849518,
       "total_value": 3539945.138355848
     },
     {
       "budget": 0.27,
       "policy": "model",
-      "expected_profit": 222539.64497573767,
+      "expected_profit": 239122.22283553713,
       "total_value": 3675761.407303679
     },
     {
       "budget": 0.27,
       "policy": "random",
-      "expected_profit": 107731.40705287419,
+      "expected_profit": 152530.49241661662,
       "total_value": 3675761.407303679
     },
     {
       "budget": 0.28,
       "policy": "model",
-      "expected_profit": 229770.13552081218,
+      "expected_profit": 246408.55311987537,
       "total_value": 3811577.6762515097
     },
     {
       "budget": 0.28,
       "policy": "random",
-      "expected_profit": 111711.9912456753,
+      "expected_profit": 158166.36484828143,
       "total_value": 3811577.6762515097
     },
     {
       "budget": 0.29000000000000004,
       "policy": "model",
-      "expected_profit": 237066.96084152945,
+      "expected_profit": 253713.1346109242,
       "total_value": 3948639.9660153757
     },
     {
       "budget": 0.29000000000000004,
       "policy": "random",
-      "expected_profit": 115729.09455951129,
+      "expected_profit": 163853.9425316129,
       "total_value": 3948639.9660153757
     },
     {
       "budget": 0.3,
       "policy": "model",
-      "expected_profit": 244256.95460300826,
+      "expected_profit": 260951.3108156909,
       "total_value": 4084456.2349632066
     },
     {
       "budget": 0.3,
       "policy": "random",
-      "expected_profit": 119709.6787523124,
+      "expected_profit": 169489.81496327772,
       "total_value": 4084456.2349632066
     },
     {
       "budget": 0.31,
       "policy": "model",
-      "expected_profit": 251147.89519331962,
+      "expected_profit": 268189.4870204575,
       "total_value": 4220272.503911037
     },
     {
       "budget": 0.31,
       "policy": "random",
-      "expected_profit": 123690.26294511351,
+      "expected_profit": 175125.68739494254,
       "total_value": 4220272.503911037
     },
     {
       "budget": 0.32,
       "policy": "model",
-      "expected_profit": 258038.83578363087,
+      "expected_profit": 275427.66322522407,
       "total_value": 4356088.772858868
     },
     {
       "budget": 0.32,
       "policy": "random",
-      "expected_profit": 127670.84713791462,
+      "expected_profit": 180761.55982660735,
       "total_value": 4356088.772858868
     },
     {
       "budget": 0.33,
       "policy": "model",
-      "expected_profit": 264992.9960123855,
+      "expected_profit": 282732.2447162729,
       "total_value": 4493151.062622734
     },
     {
       "budget": 0.33,
       "policy": "random",
-      "expected_profit": 131687.9504517506,
+      "expected_profit": 186449.13750993882,
       "total_value": 4493151.062622734
     },
     {
       "budget": 0.34,
       "policy": "model",
-      "expected_profit": 271883.93660269683,
+      "expected_profit": 289970.42092103953,
       "total_value": 4628967.331570565
     },
     {
       "budget": 0.34,
       "policy": "random",
-      "expected_profit": 135668.53464455172,
+      "expected_profit": 192085.00994160364,
       "total_value": 4628967.331570565
     },
     {
       "budget": 0.35000000000000003,
       "policy": "model",
-      "expected_profit": 278702.94705912954,
+      "expected_profit": 297208.5971258061,
       "total_value": 4764783.600518396
     },
     {
       "budget": 0.35000000000000003,
       "policy": "random",
-      "expected_profit": 139649.11883735284,
+      "expected_profit": 197720.88237326845,
       "total_value": 4764783.600518396
     },
     {
       "budget": 0.36000000000000004,
       "policy": "model",
-      "expected_profit": 285479.79583025794,
+      "expected_profit": 304446.77333057276,
       "total_value": 4900599.869466227
     },
     {
       "budget": 0.36000000000000004,
       "policy": "random",
-      "expected_profit": 143629.70303015396,
+      "expected_profit": 203356.75480493327,
       "total_value": 4900599.869466227
     },
     {
       "budget": 0.37,
       "policy": "model",
-      "expected_profit": 292070.2977805884,
+      "expected_profit": 311751.35482162173,
       "total_value": 5037662.159230093
     },
     {
       "budget": 0.37,
       "policy": "random",
-      "expected_profit": 147646.80634398994,
+      "expected_profit": 209044.33248826474,
       "total_value": 5037662.159230093
     },
     {
       "budget": 0.38,
       "policy": "model",
-      "expected_profit": 298255.128569579,
+      "expected_profit": 318989.5310263883,
       "total_value": 5173478.428177924
     },
     {
       "budget": 0.38,
       "policy": "random",
-      "expected_profit": 151627.39053679106,
+      "expected_profit": 214680.20491992956,
       "total_value": 5173478.428177924
     },
     {
       "budget": 0.39,
       "policy": "model",
-      "expected_profit": 304286.0048826449,
+      "expected_profit": 326227.7072311549,
       "total_value": 5309294.697125754
     },
     {
       "budget": 0.39,
       "policy": "random",
-      "expected_profit": 155607.97472959216,
+      "expected_profit": 220316.07735159437,
       "total_value": 5309294.697125754
     },
     {
       "budget": 0.4,
       "policy": "model",
-      "expected_profit": 310316.88119571086,
+      "expected_profit": 333465.88343592157,
       "total_value": 5445110.966073585
     },
     {
       "budget": 0.4,
       "policy": "random",
-      "expected_profit": 159588.55892239328,
+      "expected_profit": 225951.9497832592,
       "total_value": 5445110.966073585
     },
     {
       "budget": 0.41000000000000003,
       "policy": "model",
-      "expected_profit": 316403.08664926357,
+      "expected_profit": 340770.4649269704,
       "total_value": 5582173.255837451
     },
     {
       "budget": 0.41000000000000003,
       "policy": "random",
-      "expected_profit": 163605.66223622925,
+      "expected_profit": 231639.52746659066,
       "total_value": 5582173.255837451
     },
     {
       "budget": 0.42000000000000004,
       "policy": "model",
-      "expected_profit": 322433.9629623295,
+      "expected_profit": 348008.6411317371,
       "total_value": 5717989.524785282
     },
     {
       "budget": 0.42000000000000004,
       "policy": "random",
-      "expected_profit": 167586.24642903038,
+      "expected_profit": 237275.39989825548,
       "total_value": 5717989.524785282
     },
     {
       "budget": 0.43,
       "policy": "model",
-      "expected_profit": 328464.8392753954,
+      "expected_profit": 355246.81733650365,
       "total_value": 5853805.7937331125
     },
     {
       "budget": 0.43,
       "policy": "random",
-      "expected_profit": 171566.8306218315,
+      "expected_profit": 242911.2723299203,
       "total_value": 5853805.7937331125
     },
     {
       "budget": 0.44,
       "policy": "model",
-      "expected_profit": 334495.71558846126,
+      "expected_profit": 362484.99354127026,
       "total_value": 5989622.062680944
     },
     {
       "budget": 0.44,
       "policy": "random",
-      "expected_profit": 175547.41481463262,
+      "expected_profit": 248547.1447615851,
       "total_value": 5989622.062680944
     },
     {
       "budget": 0.45,
       "policy": "model",
-      "expected_profit": 340432.13399764255,
+      "expected_profit": 369789.57503231906,
       "total_value": 6126684.35244481
     },
     {
       "budget": 0.45,
       "policy": "random",
-      "expected_profit": 179564.5181284686,
+      "expected_profit": 254234.72244491658,
       "total_value": 6126684.35244481
     },
     {
       "budget": 0.46,
       "policy": "model",
-      "expected_profit": 346259.7984095956,
+      "expected_profit": 377027.7512370858,
       "total_value": 6262500.62139264
     },
     {
       "budget": 0.46,
       "policy": "random",
-      "expected_profit": 183545.10232126972,
+      "expected_profit": 259870.5948765814,
       "total_value": 6262500.62139264
     },
     {
       "budget": 0.47000000000000003,
       "policy": "model",
-      "expected_profit": 352087.46282154863,
+      "expected_profit": 384265.9274418524,
       "total_value": 6398316.890340472
     },
     {
       "budget": 0.47000000000000003,
       "policy": "random",
-      "expected_profit": 187525.6865140708,
+      "expected_profit": 265506.46730824624,
       "total_value": 6398316.890340472
     },
     {
       "budget": 0.48000000000000004,
       "policy": "model",
-      "expected_profit": 357908.6874115351,
+      "expected_profit": 391504.10364661895,
       "total_value": 6534133.159288302
     },
     {
       "budget": 0.48000000000000004,
       "policy": "random",
-      "expected_profit": 191506.27070687193,
+      "expected_profit": 271142.339739911,
       "total_value": 6534133.159288302
     },
     {
       "budget": 0.49,
       "policy": "model",
-      "expected_profit": 363668.5955350436,
+      "expected_profit": 398717.85719063325,
       "total_value": 6671195.449052168
     },
     {
       "budget": 0.49,
       "policy": "random",
-      "expected_profit": 195523.37402070794,
+      "expected_profit": 276829.9174232425,
       "total_value": 6671195.449052168
     },
     {
       "budget": 0.5,
       "policy": "model",
-      "expected_profit": 369334.2926247483,
+      "expected_profit": 405723.11931022664,
       "total_value": 6807011.717999999
     },
     {
       "budget": 0.5,
       "policy": "random",
-      "expected_profit": 199503.95821350903,
+      "expected_profit": 282465.7898549073,
       "total_value": 6807011.717999999
     },
     {
       "budget": 0.51,
       "policy": "model",
-      "expected_profit": 374528.0055680296,
+      "expected_profit": 412728.38142981956,
       "total_value": 6942827.98694783
     },
     {
       "budget": 0.51,
       "policy": "random",
-      "expected_profit": 203484.54240631015,
+      "expected_profit": 288101.66228657216,
       "total_value": 6942827.98694783
     },
     {
       "budget": 0.52,
       "policy": "model",
-      "expected_profit": 379746.4675290919,
+      "expected_profit": 419658.6091105345,
       "total_value": 7079890.276711696
     },
     {
       "budget": 0.52,
       "policy": "random",
-      "expected_profit": 207501.64572014613,
+      "expected_profit": 293789.2399699036,
       "total_value": 7079890.276711696
     },
     {
       "budget": 0.53,
       "policy": "model",
-      "expected_profit": 384917.4889268719,
+      "expected_profit": 426492.96324424003,
       "total_value": 7215706.545659526
     },
     {
       "budget": 0.53,
       "policy": "random",
-      "expected_profit": 211482.22991294725,
+      "expected_profit": 299425.11240156845,
       "total_value": 7215706.545659526
     },
     {
       "budget": 0.54,
       "policy": "model",
-      "expected_profit": 390088.5103246519,
+      "expected_profit": 433327.3173779457,
       "total_value": 7351522.814607358
     },
     {
       "budget": 0.54,
       "policy": "random",
-      "expected_profit": 215462.81410574837,
+      "expected_profit": 305060.98483323323,
       "total_value": 7351522.814607358
     },
     {
       "budget": 0.55,
       "policy": "model",
-      "expected_profit": 395078.2958768214,
+      "expected_profit": 440112.49997017614,
       "total_value": 7487339.083555188
     },
     {
       "budget": 0.55,
       "policy": "random",
-      "expected_profit": 219443.3982985495,
+      "expected_profit": 310696.8572648981,
       "total_value": 7487339.083555188
     },
     {
       "budget": 0.56,
       "policy": "model",
-      "expected_profit": 399921.7746563533,
+      "expected_profit": 446781.2363666616,
       "total_value": 7624401.373319054
     },
     {
       "budget": 0.56,
       "policy": "random",
-      "expected_profit": 223460.50161238547,
+      "expected_profit": 316384.4349482295,
       "total_value": 7624401.373319054
     },
     {
       "budget": 0.5700000000000001,
       "policy": "model",
-      "expected_profit": 404721.2218106168,
+      "expected_profit": 453332.3768860258,
       "total_value": 7760217.642266885
     },
     {
       "budget": 0.5700000000000001,
       "policy": "random",
-      "expected_profit": 227441.0858051866,
+      "expected_profit": 322020.30737989437,
       "total_value": 7760217.642266885
     },
     {
       "budget": 0.5800000000000001,
       "policy": "model",
-      "expected_profit": 409520.6689648803,
+      "expected_profit": 459429.3889207297,
       "total_value": 7896033.911214716
     },
     {
       "budget": 0.5800000000000001,
       "policy": "random",
-      "expected_profit": 231421.6699979877,
+      "expected_profit": 327656.17981155915,
       "total_value": 7896033.911214716
     },
     {
       "budget": 0.59,
       "policy": "model",
-      "expected_profit": 414274.6112341857,
+      "expected_profit": 465140.13327283546,
       "total_value": 8031850.180162547
     },
     {
       "budget": 0.59,
       "policy": "random",
-      "expected_profit": 235402.2541907888,
+      "expected_profit": 333292.052243224,
       "total_value": 8031850.180162547
     },
     {
       "budget": 0.6,
       "policy": "model",
-      "expected_profit": 418781.91477582185,
+      "expected_profit": 470836.3004064015,
       "total_value": 8168912.469926413
     },
     {
       "budget": 0.6,
       "policy": "random",
-      "expected_profit": 239419.3575046248,
+      "expected_profit": 338979.62992655544,
       "total_value": 8168912.469926413
     },
     {
       "budget": 0.61,
       "policy": "model",
-      "expected_profit": 423248.2428307155,
+      "expected_profit": 476480.6842023899,
       "total_value": 8304728.738874244
     },
     {
       "budget": 0.61,
       "policy": "random",
-      "expected_profit": 243399.9416974259,
+      "expected_profit": 344615.5023582203,
       "total_value": 8304728.738874244
     },
     {
       "budget": 0.62,
       "policy": "model",
-      "expected_profit": 427549.24724745663,
+      "expected_profit": 482125.06799837813,
       "total_value": 8440545.007822074
     },
     {
       "budget": 0.62,
       "policy": "random",
-      "expected_profit": 247380.52589022703,
+      "expected_profit": 350251.37478988507,
       "total_value": 8440545.007822074
     },
     {
       "budget": 0.63,
       "policy": "model",
-      "expected_profit": 431785.39512533677,
+      "expected_profit": 487769.4517943663,
       "total_value": 8576361.276769906
     },
     {
       "budget": 0.63,
       "policy": "random",
-      "expected_profit": 251361.11008302815,
+      "expected_profit": 355887.2472215499,
       "total_value": 8576361.276769906
     },
     {
       "budget": 0.64,
       "policy": "model",
-      "expected_profit": 435838.55210974795,
+      "expected_profit": 493465.6189279325,
       "total_value": 8713423.566533772
     },
     {
       "budget": 0.64,
       "policy": "random",
-      "expected_profit": 255378.21339686413,
+      "expected_profit": 361574.82490488136,
       "total_value": 8713423.566533772
     },
     {
       "budget": 0.65,
       "policy": "model",
-      "expected_profit": 439245.3206196587,
+      "expected_profit": 499110.00272392074,
       "total_value": 8849239.835481603
     },
     {
       "budget": 0.65,
       "policy": "random",
-      "expected_profit": 259358.79758966525,
+      "expected_profit": 367210.6973365462,
       "total_value": 8849239.835481603
     },
     {
       "budget": 0.66,
       "policy": "model",
-      "expected_profit": 442355.65473361383,
+      "expected_profit": 504754.3865199091,
       "total_value": 8985056.104429433
     },
     {
       "budget": 0.66,
       "policy": "random",
-      "expected_profit": 263339.3817824664,
+      "expected_profit": 372846.569768211,
       "total_value": 8985056.104429433
     },
     {
       "budget": 0.67,
       "policy": "model",
-      "expected_profit": 445331.0106989584,
+      "expected_profit": 510398.7703158972,
       "total_value": 9120872.373377264
     },
     {
       "budget": 0.67,
       "policy": "random",
-      "expected_profit": 267319.96597526746,
+      "expected_profit": 378482.44219987583,
       "total_value": 9120872.373377264
     },
     {
       "budget": 0.68,
       "policy": "model",
-      "expected_profit": 448038.74769931263,
+      "expected_profit": 516094.9374494633,
       "total_value": 9257934.66314113
     },
     {
       "budget": 0.68,
       "policy": "random",
-      "expected_profit": 271337.06928910344,
+      "expected_profit": 384170.0198832073,
       "total_value": 9257934.66314113
     },
     {
       "budget": 0.6900000000000001,
       "policy": "model",
-      "expected_profit": 450603.9647681793,
+      "expected_profit": 521669.53283741913,
       "total_value": 9393750.93208896
     },
     {
       "budget": 0.6900000000000001,
       "policy": "random",
-      "expected_profit": 275317.6534819046,
+      "expected_profit": 389805.8923148721,
       "total_value": 9393750.93208896
     },
     {
       "budget": 0.7000000000000001,
       "policy": "model",
-      "expected_profit": 453033.7720377793,
+      "expected_profit": 526783.3695031359,
       "total_value": 9529567.201036792
     },
     {
       "budget": 0.7000000000000001,
       "policy": "random",
-      "expected_profit": 279298.2376747057,
+      "expected_profit": 395441.7647465369,
       "total_value": 9529567.201036792
     },
     {
       "budget": 0.7100000000000001,
       "policy": "model",
-      "expected_profit": 455343.31954270916,
+      "expected_profit": 531840.6351292244,
       "total_value": 9665383.469984623
     },
     {
       "budget": 0.7100000000000001,
       "policy": "random",
-      "expected_profit": 283278.8218675068,
+      "expected_profit": 401077.63717820175,
       "total_value": 9665383.469984623
     },
     {
       "budget": 0.72,
       "policy": "model",
-      "expected_profit": 457670.1474615156,
+      "expected_profit": 536572.5210483165,
       "total_value": 9802445.759748489
     },
     {
       "budget": 0.72,
       "policy": "random",
-      "expected_profit": 287295.92518134275,
+      "expected_profit": 406765.2148615332,
       "total_value": 9802445.759748489
     },
     {
       "budget": 0.73,
       "policy": "model",
-      "expected_profit": 459975.82239924214,
+      "expected_profit": 540638.2802618218,
       "total_value": 9938262.02869632
     },
     {
       "budget": 0.73,
       "policy": "random",
-      "expected_profit": 291276.5093741439,
+      "expected_profit": 412401.08729319804,
       "total_value": 9938262.02869632
     },
     {
       "budget": 0.74,
       "policy": "model",
-      "expected_profit": 462281.49733696866,
+      "expected_profit": 543995.405072772,
       "total_value": 10074078.29764415
     },
     {
       "budget": 0.74,
       "policy": "random",
-      "expected_profit": 295257.093566945,
+      "expected_profit": 418036.9597248628,
       "total_value": 10074078.29764415
     },
     {
       "budget": 0.75,
       "policy": "model",
-      "expected_profit": 464453.9145630781,
+      "expected_profit": 547352.529883722,
       "total_value": 10209894.566591982
     },
     {
       "budget": 0.75,
       "policy": "random",
-      "expected_profit": 299237.67775974615,
+      "expected_profit": 423672.8321565277,
       "total_value": 10209894.566591982
     },
     {
       "budget": 0.76,
       "policy": "model",
-      "expected_profit": 466633.4196797933,
+      "expected_profit": 550740.4540048643,
       "total_value": 10346956.856355848
     },
     {
       "budget": 0.76,
       "policy": "random",
-      "expected_profit": 303254.7810735821,
+      "expected_profit": 429360.4098398591,
       "total_value": 10346956.856355848
     },
     {
       "budget": 0.77,
       "policy": "model",
-      "expected_profit": 468793.11111362936,
+      "expected_profit": 554097.5788158143,
       "total_value": 10482773.125303678
     },
     {
       "budget": 0.77,
       "policy": "random",
-      "expected_profit": 307235.3652663832,
+      "expected_profit": 434996.28227152396,
       "total_value": 10482773.125303678
     },
     {
       "budget": 0.78,
       "policy": "model",
-      "expected_profit": 470807.0673940333,
+      "expected_profit": 556787.7775200559,
       "total_value": 10618589.394251509
     },
     {
       "budget": 0.78,
       "policy": "random",
-      "expected_profit": 311215.9494591843,
+      "expected_profit": 440632.15470318875,
       "total_value": 10618589.394251509
     },
     {
       "budget": 0.79,
       "policy": "model",
-      "expected_profit": 472021.9523555309,
+      "expected_profit": 559322.6566209892,
       "total_value": 10755651.684015375
     },
     {
       "budget": 0.79,
       "policy": "random",
-      "expected_profit": 315233.05277302035,
+      "expected_profit": 446319.73238652025,
       "total_value": 10755651.684015375
     },
     {
       "budget": 0.8,
       "policy": "model",
-      "expected_profit": 472959.04705269414,
+      "expected_profit": 561834.4913664598,
       "total_value": 10891467.952963205
     },
     {
       "budget": 0.8,
       "policy": "random",
-      "expected_profit": 319213.63696582144,
+      "expected_profit": 451955.60481818503,
       "total_value": 10891467.952963205
     },
     {
       "budget": 0.81,
       "policy": "model",
-      "expected_profit": 473896.1417498575,
+      "expected_profit": 564328.3368250175,
       "total_value": 11027284.221911035
     },
     {
       "budget": 0.81,
       "policy": "random",
-      "expected_profit": 323194.22115862253,
+      "expected_profit": 457591.4772498499,
       "total_value": 11027284.221911035
     },
     {
       "budget": 0.8200000000000001,
       "policy": "model",
-      "expected_profit": 474833.236447021,
+      "expected_profit": 566675.5457899452,
       "total_value": 11163100.490858868
     },
     {
       "budget": 0.8200000000000001,
       "policy": "random",
-      "expected_profit": 327174.8053514237,
+      "expected_profit": 463227.34968151466,
       "total_value": 11163100.490858868
     },
     {
       "budget": 0.8300000000000001,
       "policy": "model",
-      "expected_profit": 475778.92834324075,
+      "expected_profit": 568725.9125011963,
       "total_value": 11300162.780622734
     },
     {
       "budget": 0.8300000000000001,
       "policy": "random",
-      "expected_profit": 331191.90866525966,
+      "expected_profit": 468914.92736484617,
       "total_value": 11300162.780622734
     },
     {
       "budget": 0.8400000000000001,
       "policy": "model",
-      "expected_profit": 476532.6529671318,
+      "expected_profit": 570597.8895858277,
       "total_value": 11435979.049570564
     },
     {
       "budget": 0.8400000000000001,
       "policy": "random",
-      "expected_profit": 335172.49285806075,
+      "expected_profit": 474550.79979651095,
       "total_value": 11435979.049570564
     },
     {
       "budget": 0.85,
       "policy": "model",
-      "expected_profit": 476709.79482490395,
+      "expected_profit": 572469.866670459,
       "total_value": 11571795.318518395
     },
     {
       "budget": 0.85,
       "policy": "random",
-      "expected_profit": 339153.0770508619,
+      "expected_profit": 480186.6722281758,
       "total_value": 11571795.318518395
     },
     {
       "budget": 0.86,
       "policy": "model",
-      "expected_profit": 476886.9366826763,
+      "expected_profit": 574099.3145477901,
       "total_value": 11707611.587466225
     },
     {
       "budget": 0.86,
       "policy": "random",
-      "expected_profit": 343133.661243663,
+      "expected_profit": 485822.5446598406,
       "total_value": 11707611.587466225
     },
     {
       "budget": 0.87,
       "policy": "model",
-      "expected_profit": 476982.76884468965,
+      "expected_profit": 575276.7174772868,
       "total_value": 11844673.877230091
     },
     {
       "budget": 0.87,
       "policy": "random",
-      "expected_profit": 347150.764557499,
+      "expected_profit": 491510.1223431721,
       "total_value": 11844673.877230091
     },
     {
       "budget": 0.88,
       "policy": "model",
-      "expected_profit": 477032.5881856244,
+      "expected_profit": 576037.0696916215,
       "total_value": 11980490.146177923
     },
     {
       "budget": 0.88,
       "policy": "random",
-      "expected_profit": 351131.34875030007,
+      "expected_profit": 497145.9947748369,
       "total_value": 11980490.146177923
     },
     {
       "budget": 0.89,
       "policy": "model",
-      "expected_profit": 477082.40752655873,
+      "expected_profit": 576439.432974166,
       "total_value": 12116306.415125754
     },
     {
       "budget": 0.89,
       "policy": "random",
-      "expected_profit": 355111.9329431012,
+      "expected_profit": 502781.8672065017,
       "total_value": 12116306.415125754
     },
     {
       "budget": 0.9,
       "policy": "model",
-      "expected_profit": 477008.08449072286,
+      "expected_profit": 576793.3185888646,
       "total_value": 12252122.684073584
     },
     {
       "budget": 0.9,
       "policy": "random",
-      "expected_profit": 359092.5171359023,
+      "expected_profit": 508417.7396381665,
       "total_value": 12252122.684073584
     }
   ],
@@ -1593,71 +1580,185 @@
       "budget": 0.05,
       "contacts": 546,
       "contact_rate": 0.049972542559033495,
-      "expected_churners": 461.7400589005309,
-      "actual_churners": 395,
-      "precision": 0.7234432234432234,
-      "recall": 0.07970137207425343,
+      "expected_churners": 466.3133919795647,
+      "actual_churners": 402,
+      "precision": 0.7362637362637363,
+      "recall": 0.0811138014527845,
       "cost": 10920.0,
-      "expected_saved": 46.174005890053095,
+      "expected_saved": 46.63133919795647,
       "customer_value": 1246.0208160351453,
-      "expected_revenue_saved": 57533.77249873557,
-      "net_benefit": 46613.77249873557,
-      "roi": 4.2686604852321945
+      "expected_revenue_saved": 58103.61932024938,
+      "net_benefit": 47183.61932024938,
+      "roi": 4.320844260096097
     },
     {
       "budget": 0.1,
       "contacts": 1093,
       "contact_rate": 0.10003660992128867,
-      "expected_churners": 891.8568747656985,
-      "actual_churners": 790,
-      "precision": 0.7227813357731016,
-      "recall": 0.15940274414850686,
+      "expected_churners": 915.9775523805671,
+      "actual_churners": 817,
+      "precision": 0.747483989021043,
+      "recall": 0.16485068603712671,
       "cost": 21860.0,
-      "expected_saved": 89.18568747656985,
+      "expected_saved": 91.59775523805672,
       "customer_value": 1246.0208160351453,
-      "expected_revenue_saved": 111127.22308821102,
-      "net_benefit": 89267.22308821102,
-      "roi": 4.0835875154716845
+      "expected_revenue_saved": 114132.70972871095,
+      "net_benefit": 92272.70972871095,
+      "roi": 4.221075467919074
     },
     {
       "budget": 0.2,
       "contacts": 2185,
       "contact_rate": 0.19998169503935567,
-      "expected_churners": 1711.8995249788195,
-      "actual_churners": 1512,
-      "precision": 0.6919908466819222,
-      "recall": 0.3050847457627119,
+      "expected_churners": 1807.0136854323341,
+      "actual_churners": 1564,
+      "precision": 0.7157894736842105,
+      "recall": 0.3155770782889427,
       "cost": 43700.0,
-      "expected_saved": 171.18995249788196,
+      "expected_saved": 180.70136854323343,
       "customer_value": 1246.0208160351453,
-      "expected_revenue_saved": 213306.24430842864,
-      "net_benefit": 169606.24430842864,
-      "roi": 3.8811497553416165
+      "expected_revenue_saved": 225157.66669090727,
+      "net_benefit": 181457.66669090727,
+      "roi": 4.152349352194674
     },
     {
       "budget": 0.3,
       "contacts": 3278,
       "contact_rate": 0.30001830496064436,
-      "expected_churners": 2486.4508731792284,
-      "actual_churners": 2206,
-      "precision": 0.6729713239780354,
-      "recall": 0.44511702986279256,
+      "expected_churners": 2620.4322320605697,
+      "actual_churners": 2262,
+      "precision": 0.6900549115314216,
+      "recall": 0.45641646489104115,
       "cost": 65560.0,
-      "expected_saved": 248.64508731792284,
+      "expected_saved": 262.043223206057,
       "customer_value": 1246.0208160351453,
-      "expected_revenue_saved": 309816.95460300817,
-      "net_benefit": 244256.95460300817,
-      "roi": 3.7257009548964026
+      "expected_revenue_saved": 326511.3108156909,
+      "net_benefit": 260951.3108156909,
+      "roi": 3.980343362045316
+    }
+  ],
+  "targeting_sensitivity": [
+    {
+      "cost": 5.0,
+      "lift": 0.05,
+      "optimal_contact_rate": 0.9412410763316859,
+      "optimal_net_benefit": 338908.7787761744,
+      "net_per_1000": 32954.957096088525
+    },
+    {
+      "cost": 5.0,
+      "lift": 0.1,
+      "optimal_contact_rate": 0.9610104338275672,
+      "optimal_net_benefit": 730297.4453754586,
+      "net_per_1000": 69552.13765480557
+    },
+    {
+      "cost": 5.0,
+      "lift": 0.2,
+      "optimal_contact_rate": 0.9659527732015376,
+      "optimal_net_benefit": 1513137.7166236592,
+      "net_per_1000": 143371.0173037388
+    },
+    {
+      "cost": 5.0,
+      "lift": 0.3,
+      "optimal_contact_rate": 0.9758374519494784,
+      "optimal_net_benefit": 2296237.2278336203,
+      "net_per_1000": 215366.46293693682
+    },
+    {
+      "cost": 10.0,
+      "lift": 0.05,
+      "optimal_contact_rate": 0.9078345231557752,
+      "optimal_net_benefit": 288504.1271891215,
+      "net_per_1000": 29086.009395011748
+    },
+    {
+      "cost": 10.0,
+      "lift": 0.1,
+      "optimal_contact_rate": 0.9412410763316859,
+      "optimal_net_benefit": 677817.5575523488,
+      "net_per_1000": 65909.91419217705
+    },
+    {
+      "cost": 10.0,
+      "lift": 0.2,
+      "optimal_contact_rate": 0.9610104338275672,
+      "optimal_net_benefit": 1460594.8907509171,
+      "net_per_1000": 139104.27530961114
+    },
+    {
+      "cost": 10.0,
+      "lift": 0.3,
+      "optimal_contact_rate": 0.9610104338275672,
+      "optimal_net_benefit": 2243392.3361270577,
+      "net_per_1000": 213656.4129644817
+    },
+    {
+      "cost": 20.0,
+      "lift": 0.05,
+      "optimal_contact_rate": 0.823357129782171,
+      "optimal_net_benefit": 193775.5248962788,
+      "net_per_1000": 21540.187293939398
+    },
+    {
+      "cost": 20.0,
+      "lift": 0.1,
+      "optimal_contact_rate": 0.9078345231557752,
+      "optimal_net_benefit": 577008.254378243,
+      "net_per_1000": 58172.018790023496
+    },
+    {
+      "cost": 20.0,
+      "lift": 0.2,
+      "optimal_contact_rate": 0.9412410763316859,
+      "optimal_net_benefit": 1355635.1151046976,
+      "net_per_1000": 131819.8283843541
+    },
+    {
+      "cost": 20.0,
+      "lift": 0.3,
+      "optimal_contact_rate": 0.9608273842211239,
+      "optimal_net_benefit": 2138397.085227062,
+      "net_per_1000": 203695.66443389808
+    },
+    {
+      "cost": 50.0,
+      "lift": 0.05,
+      "optimal_contact_rate": 0.19449020684605528,
+      "optimal_net_benefit": 3403.3931686754668,
+      "net_per_1000": 1601.5967852590431
+    },
+    {
+      "cost": 50.0,
+      "lift": 0.1,
+      "optimal_contact_rate": 0.7721032399780341,
+      "optimal_net_benefit": 301725.9629502633,
+      "net_per_1000": 35766.47261145843
+    },
+    {
+      "cost": 50.0,
+      "lift": 0.2,
+      "optimal_contact_rate": 0.8812008054182684,
+      "optimal_net_benefit": 1055975.5078012682,
+      "net_per_1000": 109677.55585804615
+    },
+    {
+      "cost": 50.0,
+      "lift": 0.3,
+      "optimal_contact_rate": 0.9106717920556471,
+      "optimal_net_benefit": 1830445.2393581967,
+      "net_per_1000": 183964.3456641404
     }
   ],
   "cold_start": {
-    "n_cold": 2855,
-    "share": 0.26130331319787664,
-    "cold_pr_auc": 0.7386733062138314,
-    "cold_roc_auc": 0.7040929584599798,
-    "cold_churn": 0.5884413309982487,
-    "warm_pr_auc": 0.6094462325469933,
-    "warm_roc_auc": 0.7412810454520569
+    "n_cold": 3401,
+    "share": 0.31127585575691014,
+    "cold_pr_auc": 0.7468584702870271,
+    "cold_roc_auc": 0.7253475937350605,
+    "cold_churn": 0.5833578359306086,
+    "warm_pr_auc": 0.6057900221018289,
+    "warm_roc_auc": 0.7555214434214172
   },
   "prior_shift": {
     "per_snapshot": [
@@ -1665,162 +1766,48 @@
         "snapshot": "2011-06-01",
         "prior_estimated": 0.5771872200656912,
         "actual_churn": 0.4994358781496803,
-        "mean_pred_raw": 0.5539786133962648,
-        "mean_pred_corrected": 0.5621638075911652,
-        "ece_raw": 0.0545427352465845,
-        "ece_corrected": 0.06272792944148498,
-        "brier_raw": 0.20585938344942767,
-        "brier_corrected": 0.20683708623042885
+        "mean_pred_raw": 0.6100374832928152,
+        "mean_pred_corrected": 0.6001556345682314,
+        "ece_raw": 0.11060160514313483,
+        "ece_corrected": 0.1007197564185511,
+        "brier_raw": 0.21048408312561606,
+        "brier_corrected": 0.20822053008547192
       },
       {
         "snapshot": "2011-07-01",
         "prior_estimated": 0.5605326876513317,
         "actual_churn": 0.48274596182085167,
-        "mean_pred_raw": 0.5432949284017063,
-        "mean_pred_corrected": 0.5385455714952267,
-        "ece_raw": 0.06287864703243493,
-        "ece_corrected": 0.058577784786503447,
-        "brier_raw": 0.20672395192982818,
-        "brier_corrected": 0.20611913805663162
+        "mean_pred_raw": 0.6015754140960667,
+        "mean_pred_corrected": 0.579318278103771,
+        "ece_raw": 0.11882945227521492,
+        "ece_corrected": 0.09657231628291937,
+        "brier_raw": 0.21362071277955022,
+        "brier_corrected": 0.20825542242263534
       },
       {
         "snapshot": "2011-08-01",
         "prior_estimated": 0.5208265004919646,
         "actual_churn": 0.44171779141104295,
-        "mean_pred_raw": 0.4786388113194431,
-        "mean_pred_corrected": 0.44281201246389396,
-        "ece_raw": 0.050563280347382486,
-        "ece_corrected": 0.026745189097393266,
-        "brier_raw": 0.20855942972478467,
-        "brier_corrected": 0.20691301259752368
+        "mean_pred_raw": 0.5513821110881763,
+        "mean_pred_corrected": 0.49562351480144695,
+        "ece_raw": 0.11011516029365474,
+        "ece_corrected": 0.055931972967007054,
+        "brier_raw": 0.2135208761824296,
+        "brier_corrected": 0.2034301305688375
       },
       {
         "snapshot": "2011-09-01",
         "prior_estimated": 0.4994358781496803,
         "actual_churn": 0.39285714285714285,
-        "mean_pred_raw": 0.4291946374745691,
-        "mean_pred_corrected": 0.37797303408667365,
-        "ece_raw": 0.05169207581284707,
-        "ece_corrected": 0.047392626938249395,
-        "brier_raw": 0.2112132286858219,
-        "brier_corrected": 0.2095946342460573
+        "mean_pred_raw": 0.5407530359592052,
+        "mean_pred_corrected": 0.46692535292998383,
+        "ece_raw": 0.14789589310206233,
+        "ece_corrected": 0.07434295383762608,
+        "brier_raw": 0.22448513427479982,
+        "brier_corrected": 0.20669424159448294
       }
     ],
-    "ece_raw_mean": 0.054919184609812245,
-    "ece_corrected_mean": 0.048860882565907766
-  },
-  "targeting_sensitivity": [
-    {
-      "cost": 5.0,
-      "lift": 0.05,
-      "optimal_contact_rate": 0.9402343034962475,
-      "optimal_net_benefit": 288343.61632459576,
-      "net_per_1000": 28068.102435957924
-    },
-    {
-      "cost": 5.0,
-      "lift": 0.1,
-      "optimal_contact_rate": 0.9544206479956068,
-      "optimal_net_benefit": 628532.7851992921,
-      "net_per_1000": 60273.569735260084
-    },
-    {
-      "cost": 5.0,
-      "lift": 0.2,
-      "optimal_contact_rate": 0.9544206479956068,
-      "optimal_net_benefit": 1309205.5703985645,
-      "net_per_1000": 125547.13947051826
-    },
-    {
-      "cost": 5.0,
-      "lift": 0.3,
-      "optimal_contact_rate": 0.9887424492037342,
-      "optimal_net_benefit": 1990327.625344887,
-      "net_per_1000": 184238.41760111885
-    },
-    {
-      "cost": 10.0,
-      "lift": 0.05,
-      "optimal_contact_rate": 0.8930075050338642,
-      "optimal_net_benefit": 238548.70079844334,
-      "net_per_1000": 24448.980301162585
-    },
-    {
-      "cost": 10.0,
-      "lift": 0.1,
-      "optimal_contact_rate": 0.9402343034962475,
-      "optimal_net_benefit": 576687.2326491915,
-      "net_per_1000": 56136.20487191585
-    },
-    {
-      "cost": 10.0,
-      "lift": 0.2,
-      "optimal_contact_rate": 0.9544206479956068,
-      "optimal_net_benefit": 1257065.5703985842,
-      "net_per_1000": 120547.13947052017
-    },
-    {
-      "cost": 10.0,
-      "lift": 0.3,
-      "optimal_contact_rate": 0.9544206479956068,
-      "optimal_net_benefit": 1937738.355597769,
-      "net_per_1000": 185820.70920576993
-    },
-    {
-      "cost": 20.0,
-      "lift": 0.05,
-      "optimal_contact_rate": 0.7408932820794435,
-      "optimal_net_benefit": 150296.17997901645,
-      "net_per_1000": 18566.544778136686
-    },
-    {
-      "cost": 20.0,
-      "lift": 0.1,
-      "optimal_contact_rate": 0.8930075050338642,
-      "optimal_net_benefit": 477097.4015968867,
-      "net_per_1000": 48897.96060232517
-    },
-    {
-      "cost": 20.0,
-      "lift": 0.2,
-      "optimal_contact_rate": 0.9402343034962475,
-      "optimal_net_benefit": 1153374.465298383,
-      "net_per_1000": 112272.4097438317
-    },
-    {
-      "cost": 20.0,
-      "lift": 0.3,
-      "optimal_contact_rate": 0.9544206479956068,
-      "optimal_net_benefit": 1833458.3555977722,
-      "net_per_1000": 175820.70920577025
-    },
-    {
-      "cost": 50.0,
-      "lift": 0.05,
-      "optimal_contact_rate": 0.048142046494600035,
-      "optimal_net_benefit": 1477.0306066851383,
-      "net_per_1000": 2808.042978488856
-    },
-    {
-      "cost": 50.0,
-      "lift": 0.1,
-      "optimal_contact_rate": 0.6527548965769724,
-      "optimal_net_benefit": 226222.9633288169,
-      "net_per_1000": 31719.42839719811
-    },
-    {
-      "cost": 50.0,
-      "lift": 0.2,
-      "optimal_contact_rate": 0.8399231191652938,
-      "optimal_net_benefit": 861292.0556249007,
-      "net_per_1000": 93853.33503594865
-    },
-    {
-      "cost": 50.0,
-      "lift": 0.3,
-      "optimal_contact_rate": 0.9145158337909574,
-      "optimal_net_benefit": 1529760.2022565708,
-      "net_per_1000": 153098.49902487698
-    }
-  ]
+    "ece_raw_mean": 0.12186052770351671,
+    "ece_corrected_mean": 0.08189174987652591
+  }
 }

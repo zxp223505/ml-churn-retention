@@ -25,12 +25,6 @@ SCRIPTS = {
 }
 
 
-# 本地可选步骤。公开仓库仅包含数据处理、训练与分析代码。
-if (SRC / "build_report.py").is_file():
-    STEPS.append("report")
-    SCRIPTS["report"] = "build_report.py"
-
-
 def run(step: str, python: str) -> None:
     cmd = [python, str(SRC / SCRIPTS[step])]
     print(f"\n===== [{step}] {' '.join(cmd)} =====", flush=True)

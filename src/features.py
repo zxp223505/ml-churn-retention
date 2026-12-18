@@ -184,6 +184,8 @@ def build_panel(df: pd.DataFrame) -> pd.DataFrame:
 
     panels = []
     for s in C.SNAPSHOTS:
+        if s + pd.Timedelta(days=C.HORIZON_DAYS) > df.InvoiceDate.max():
+            raise ValueError(f"标签窗口超出交易记录范围: {s}")
         p = build_snapshot(pur, returns, s)
         churn = p["y"].mean()
         log.info("快照 %s: n=%5d, 流失率=%.3f", s.date(), len(p), churn)
@@ -197,8 +199,7 @@ def build_panel(df: pd.DataFrame) -> pd.DataFrame:
     panel["gap_ratio"] = panel["gap_ratio"].fillna(1.0)
     panel["product_entropy"] = panel["product_entropy"].fillna(0.0)
 
-    panel["split"] = np.where(panel["snapshot"] <= C.TRAIN_END, "train",
-                              np.where(panel["snapshot"] <= C.VAL_END, "val", "test"))
+    panel["split"] = C.split_dates(panel["snapshot"])
     panel = panel.sort_values(["snapshot", "Customer ID"]).reset_index(drop=True)
     return panel
 
